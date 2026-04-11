@@ -61,16 +61,16 @@ export const BlockViewer = ({ block, isCodeVisible, onClose, onFlip }: BlockView
   }
 
   return (
-    <div className="fixed inset-0 z-[90] grid place-items-center bg-slate-900/45 p-4 backdrop-blur-md" onClick={onClose} role="presentation">
+    <div className="fixed inset-0 z-[90] grid place-items-center bg-[rgba(38,28,25,0.45)] p-4 backdrop-blur-md" onClick={onClose} role="presentation">
       <div
-        className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/30 bg-white/35 p-4 shadow-2xl backdrop-blur-2xl dark:border-white/15 dark:bg-slate-900/40"
+        className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-[rgba(238,223,211,0.46)] bg-[rgba(223,205,193,0.36)] p-4 shadow-[0_36px_60px_-38px_rgba(58,43,37,0.58)] backdrop-blur-2xl dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)]"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
       >
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-transparent dark:from-white/10" />
         <header className="relative flex flex-col gap-4 border-b border-white/25 pb-4 dark:border-white/10 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="inline-flex rounded-full border border-white/40 bg-white/55 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300">
+            <p className="inline-flex rounded-full border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.46)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[rgba(97,76,69,0.8)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(37,43,51,0.64)] dark:text-[rgba(202,214,226,0.78)]">
               {block.category}
             </p>
             <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">{block.title}</h3>
@@ -91,7 +91,7 @@ export const BlockViewer = ({ block, isCodeVisible, onClose, onFlip }: BlockView
           </div>
         </header>
 
-        <section className="relative mt-4 max-h-[70vh] overflow-auto rounded-2xl border border-white/30 bg-white/45 p-4 dark:border-white/15 dark:bg-slate-900/45">
+        <section className="relative mt-4 max-h-[70vh] overflow-auto rounded-2xl border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.34)] p-4 dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]">
           {isCodeVisible ? (
             <pre className="overflow-auto">
               <code className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-slate-800 dark:text-slate-100">{block.code}</code>

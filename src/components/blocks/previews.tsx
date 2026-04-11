@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { Button } from '../ui/Button'
 
 const glassPanel =
-  'rounded-2xl border border-white/35 bg-white/45 p-3 backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/45'
-const softText = 'text-sm text-slate-600 dark:text-slate-300'
-const titleText = 'text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100'
+  'rounded-2xl border border-[rgba(238,223,211,0.45)] bg-[rgba(223,205,193,0.38)] p-3 shadow-[0_20px_36px_-30px_rgba(70,53,45,0.35)] backdrop-blur-[18px] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)]'
+const softText = 'text-sm text-[rgba(96,75,68,0.78)] dark:text-[rgba(203,214,226,0.76)]'
+const titleText = 'text-lg font-semibold tracking-tight text-[rgba(67,50,44,0.94)] dark:text-[rgba(231,237,244,0.9)]'
 const inputClass =
-  'w-full rounded-xl border border-white/40 bg-white/55 px-3 py-2 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-500/80 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-300/40 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-100 dark:placeholder:text-slate-400/80 dark:focus:ring-sky-700/40'
+  'w-full rounded-xl border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.46)] px-3 py-2 text-sm text-[rgba(71,54,48,0.88)] outline-none transition-all duration-200 placeholder:text-[rgba(109,88,80,0.65)] focus:border-[rgba(218,183,164,0.72)] focus:ring-2 focus:ring-[rgba(218,183,164,0.28)] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(36,42,50,0.62)] dark:text-[rgba(233,239,246,0.9)] dark:placeholder:text-[rgba(173,185,199,0.62)] dark:focus:ring-[rgba(124,152,181,0.32)]'
 
 export const NewsletterSignupPreview = () => {
   const [email, setEmail] = useState('')
@@ -26,7 +26,7 @@ export const NewsletterSignupPreview = () => {
       <p className={softText}>One clean UI pattern every Thursday.</p>
       <input className={inputClass} onChange={(event) => setEmail(event.target.value)} placeholder="name@studio.com" value={email} />
       <Button variant="primary">Subscribe</Button>
-      {submitted && <p className="text-sm font-medium text-sky-700 dark:text-sky-300">Subscribed successfully.</p>}
+      {submitted && <p className="text-sm font-medium text-[rgba(115,84,73,0.86)] dark:text-[rgba(210,221,233,0.8)]">Subscribed successfully.</p>}
     </form>
   )
 }
@@ -50,12 +50,12 @@ export const PricingPickerPreview = () => {
   return (
     <div className="grid gap-3">
       <h3 className={titleText}>Plan Selector</h3>
-      <div className="inline-flex rounded-xl border border-white/35 bg-white/50 p-1 dark:border-white/20 dark:bg-slate-900/45">
+      <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
         {(['monthly', 'yearly'] as const).map((cycle) => (
           <button
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide ${
               billingCycle === cycle
-                ? 'bg-white/80 text-slate-900 dark:bg-slate-800/70 dark:text-slate-100'
+                ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(58,66,77,0.7)] dark:text-[rgba(236,241,247,0.92)]'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
             key={cycle}
@@ -71,8 +71,8 @@ export const PricingPickerPreview = () => {
           <button
             className={`rounded-xl border px-2 py-2 text-xs font-semibold ${
               selectedPlan === planKey
-                ? 'border-sky-400/60 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={planKey}
             onClick={() => setSelectedPlan(planKey)}
@@ -137,7 +137,7 @@ export const SignInCardPreview = () => {
       <div className="grid gap-2">
         <input className={inputClass} placeholder="••••••••" type={isPasswordVisible ? 'text' : 'password'} />
         <button
-          className="w-fit rounded-lg border border-white/35 bg-white/55 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300"
+          className="w-fit rounded-lg border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.46)] px-2.5 py-1 text-xs font-semibold text-[rgba(97,76,69,0.8)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(37,43,51,0.64)] dark:text-[rgba(202,214,226,0.78)]"
           onClick={() => setIsPasswordVisible((value) => !value)}
           type="button"
         >
@@ -168,8 +168,8 @@ export const NotificationSettingsPreview = () => {
             <button
               className={`h-6 w-11 rounded-full border p-0.5 transition-all ${
                 item.enabled
-                  ? 'border-sky-400/60 bg-sky-400/45 dark:border-sky-500/50 dark:bg-sky-500/30'
-                  : 'border-white/35 bg-white/55 dark:border-white/20 dark:bg-slate-900/45'
+                  ? 'border-[rgba(233,214,202,0.5)] bg-[rgba(217,186,165,0.6)] dark:border-[rgba(182,193,207,0.3)] dark:bg-[rgba(88,102,119,0.62)]'
+                  : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]'
               }`}
               onClick={() =>
                 setItems((current) =>
@@ -179,7 +179,7 @@ export const NotificationSettingsPreview = () => {
               type="button"
             >
               <span
-                className={`block h-4 w-4 rounded-full bg-white transition-transform dark:bg-slate-200 ${
+                className={`block h-4 w-4 rounded-full bg-[rgba(255,247,242,0.92)] transition-transform dark:bg-[rgba(238,218,205,0.82)] ${
                   item.enabled ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -208,8 +208,8 @@ export const ProductConfiguratorPreview = () => {
             <button
               className={`rounded-xl border px-3 py-1.5 text-xs font-semibold ${
                 finish === option
-                  ? 'border-sky-400/60 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                  : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                  ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                  : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
               }`}
               key={option}
               onClick={() => setFinish(option)}
@@ -227,8 +227,8 @@ export const ProductConfiguratorPreview = () => {
             <button
               className={`rounded-xl border px-3 py-1.5 text-xs font-semibold ${
                 storage === option
-                  ? 'border-sky-400/60 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                  : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                  ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                  : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
               }`}
               key={option}
               onClick={() => setStorage(option)}
@@ -250,12 +250,12 @@ export const AnalyticsOverviewPreview = () => {
   return (
     <div className="grid gap-3">
       <h3 className={titleText}>Analytics Overview</h3>
-      <div className="inline-flex rounded-xl border border-white/35 bg-white/50 p-1 dark:border-white/20 dark:bg-slate-900/45">
+      <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
         {(['week', 'month'] as const).map((entry) => (
           <button
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide ${
               period === entry
-                ? 'bg-white/80 text-slate-900 dark:bg-slate-800/70 dark:text-slate-100'
+                ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(58,66,77,0.7)] dark:text-[rgba(236,241,247,0.92)]'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
             key={entry}
@@ -269,7 +269,7 @@ export const AnalyticsOverviewPreview = () => {
       <div className="grid min-h-28 grid-cols-4 items-end gap-2">
         {metrics.map((value, index) => (
           <div className="grid justify-items-center gap-1" key={`${period}-${index}`}>
-            <div className="w-full rounded-md border border-sky-400/45 bg-gradient-to-b from-sky-300 to-sky-600" style={{ height: `${value}%` }} />
+            <div className="w-full rounded-md border border-[rgba(221,194,176,0.48)] bg-gradient-to-b from-[rgba(229,205,188,0.9)] to-[rgba(151,117,101,0.78)]" style={{ height: `${value}%` }} />
             <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Q{index + 1}</span>
           </div>
         ))}
@@ -297,8 +297,8 @@ export const CalendarStripPreview = () => {
           <button
             className={`rounded-xl border px-1 py-2 ${
               selectedDate === item.date
-                ? 'border-sky-400/60 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={item.date}
             onClick={() => setSelectedDate(item.date)}
@@ -325,8 +325,8 @@ export const QuickActionsPreview = () => {
           <button
             className={`rounded-xl border px-3 py-2 text-sm font-semibold ${
               activeAction === action
-                ? 'border-sky-400/60 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={action}
             onClick={() => setActiveAction(action)}
@@ -336,7 +336,7 @@ export const QuickActionsPreview = () => {
           </button>
         ))}
       </div>
-      <p className="text-sm text-sky-700 dark:text-sky-300">Last action: {activeAction}</p>
+      <p className="text-sm text-[rgba(115,84,73,0.86)] dark:text-[rgba(210,221,233,0.8)]">Last action: {activeAction}</p>
     </div>
   )
 }
@@ -348,8 +348,8 @@ export const DashboardSidebarPreview = () => {
   const [activeNav, setActiveNav] = useState('Overview')
 
   return (
-    <div className="grid grid-cols-[auto_1fr] overflow-hidden rounded-2xl border border-white/35 dark:border-white/20">
-      <aside className={`grid gap-1 border-r border-white/25 bg-white/45 p-2 dark:border-white/10 dark:bg-slate-900/45 ${isCollapsed ? 'w-14' : 'w-32'}`}>
+    <div className="grid grid-cols-[auto_1fr] overflow-hidden rounded-2xl border border-[rgba(233,214,202,0.38)] dark:border-[rgba(173,184,197,0.24)]">
+      <aside className={`grid gap-1 border-r border-[rgba(233,214,202,0.32)] bg-[rgba(245,234,226,0.34)] p-2 dark:border-[rgba(168,179,193,0.2)] dark:bg-[rgba(34,39,47,0.58)] ${isCollapsed ? 'w-14' : 'w-32'}`}>
         <button className="rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400" onClick={() => setIsCollapsed((value) => !value)} type="button">
           {isCollapsed ? 'Expand' : 'Collapse'}
         </button>
@@ -357,7 +357,7 @@ export const DashboardSidebarPreview = () => {
           <button
             className={`rounded-lg px-2 py-1 text-left text-xs font-medium ${
               activeNav === item
-                ? 'bg-sky-100/75 text-slate-900 dark:bg-sky-900/35 dark:text-slate-100'
+                ? 'bg-[rgba(245,234,226,0.6)] text-[rgba(73,55,49,0.9)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
                 : 'text-slate-600 dark:text-slate-300'
             }`}
             key={item}
@@ -429,18 +429,18 @@ export const DataTablePreview = () => {
     <div className="grid gap-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className={titleText}>Data Table</h3>
-        <div className="inline-flex rounded-xl border border-white/35 bg-white/50 p-1 dark:border-white/20 dark:bg-slate-900/45">
-          <button className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${sortBy === 'name' ? 'bg-white/80 dark:bg-slate-800/70' : ''}`} onClick={() => setSortBy('name')} type="button">
+        <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
+          <button className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${sortBy === 'name' ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(58,66,77,0.7)] dark:text-[rgba(236,241,247,0.92)]' : ''}`} onClick={() => setSortBy('name')} type="button">
             Name
           </button>
-          <button className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${sortBy === 'status' ? 'bg-white/80 dark:bg-slate-800/70' : ''}`} onClick={() => setSortBy('status')} type="button">
+          <button className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${sortBy === 'status' ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(58,66,77,0.7)] dark:text-[rgba(236,241,247,0.92)]' : ''}`} onClick={() => setSortBy('status')} type="button">
             Status
           </button>
         </div>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-white/35 dark:border-white/20">
+      <div className="overflow-hidden rounded-2xl border border-[rgba(233,214,202,0.38)] dark:border-[rgba(173,184,197,0.24)]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-white/60 text-slate-500 dark:bg-slate-900/55 dark:text-slate-400">
+          <thead className="bg-[rgba(246,236,229,0.56)] text-[rgba(109,88,80,0.7)] dark:bg-[rgba(52,60,71,0.72)] dark:text-[rgba(186,199,212,0.68)]">
             <tr>
               <th className="px-2 py-2">Order</th>
               <th className="px-2 py-2">Customer</th>
@@ -450,7 +450,7 @@ export const DataTablePreview = () => {
           </thead>
           <tbody>
             {sortedRows.map((row) => (
-              <tr className="border-t border-white/20 text-slate-700 dark:border-white/10 dark:text-slate-200" key={row.id}>
+              <tr className="border-t border-[rgba(233,214,202,0.28)] text-[rgba(88,68,61,0.82)] dark:border-[rgba(168,179,193,0.2)] dark:text-[rgba(220,230,240,0.82)]" key={row.id}>
                 <td className="px-2 py-2">{row.id}</td>
                 <td className="px-2 py-2">{row.name}</td>
                 <td className="px-2 py-2">{row.status}</td>
@@ -468,15 +468,15 @@ export const SplitLoginPreview = () => {
   const [rememberMe, setRememberMe] = useState(true)
 
   return (
-    <div className="grid overflow-hidden rounded-2xl border border-white/35 dark:border-white/20 sm:grid-cols-2">
-      <section className="grid content-center gap-2 border-b border-white/20 bg-white/50 p-4 dark:border-white/10 dark:bg-slate-900/45 sm:border-b-0 sm:border-r">
+    <div className="grid overflow-hidden rounded-2xl border border-[rgba(233,214,202,0.38)] dark:border-[rgba(173,184,197,0.24)] sm:grid-cols-2">
+      <section className="grid content-center gap-2 border-b border-[rgba(233,214,202,0.28)] bg-[rgba(245,234,226,0.34)] p-4 dark:border-[rgba(168,179,193,0.2)] dark:bg-[rgba(34,39,47,0.58)] sm:border-b-0 sm:border-r">
         <p className="text-sm text-slate-500 dark:text-slate-400">Glint Cloud</p>
         <h3 className={titleText}>Welcome back</h3>
       </section>
       <form className="grid gap-3 p-4" onSubmit={(event) => event.preventDefault()}>
         <input className={inputClass} placeholder="name@studio.com" type="email" />
         <input className={inputClass} placeholder="••••••••" type="password" />
-        <label className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+        <label className="inline-flex items-center gap-2 text-sm text-[rgba(96,75,68,0.78)] dark:text-[rgba(203,214,226,0.76)]">
           <input checked={rememberMe} onChange={() => setRememberMe((value) => !value)} type="checkbox" />
           <span>Remember this device</span>
         </label>
@@ -504,7 +504,7 @@ export const AccordionPreview = () => {
             <span>{item.title}</span>
             <span>{openItem === item.id ? '−' : '+'}</span>
           </button>
-          {openItem === item.id && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{item.body}</p>}
+          {openItem === item.id && <p className="mt-2 text-sm text-[rgba(96,75,68,0.78)] dark:text-[rgba(203,214,226,0.76)]">{item.body}</p>}
         </section>
       ))}
     </div>
@@ -523,11 +523,11 @@ export const TabsPreview = () => {
   return (
     <div className="grid gap-3">
       <h3 className={titleText}>Tabs</h3>
-      <div className="inline-flex rounded-xl border border-white/35 bg-white/50 p-1 dark:border-white/20 dark:bg-slate-900/45">
+      <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
         {(['overview', 'integrations', 'activity'] as const).map((tab) => (
           <button
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide ${
-              activeTab === tab ? 'bg-white/80 text-slate-900 dark:bg-slate-800/70 dark:text-slate-100' : 'text-slate-500 dark:text-slate-400'
+              activeTab === tab ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(58,66,77,0.7)] dark:text-[rgba(236,241,247,0.92)]' : 'text-slate-500 dark:text-slate-400'
             }`}
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -554,7 +554,7 @@ export const AlertDialogPreview = () => {
       <Button onClick={() => setIsDialogOpen(true)} variant="secondary">
         Archive project
       </Button>
-      {didArchive && <p className="text-sm font-medium text-sky-700 dark:text-sky-300">Project archived.</p>}
+      {didArchive && <p className="text-sm font-medium text-[rgba(115,84,73,0.86)] dark:text-[rgba(210,221,233,0.8)]">Project archived.</p>}
       {isDialogOpen && (
         <div className={glassPanel}>
           <p className={softText}>Archive "Acme Landing" permanently?</p>
@@ -587,14 +587,14 @@ export const DropdownMenuPreview = () => {
   return (
     <div className="relative grid gap-3">
       <h3 className={titleText}>Dropdown Menu</h3>
-      <button className="w-fit rounded-xl border border-white/40 bg-white/55 px-3 py-2 text-sm font-semibold text-slate-700 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-100" onClick={() => setIsOpen((value) => !value)} type="button">
+      <button className="w-fit rounded-xl border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.46)] px-3 py-2 text-sm font-semibold text-[rgba(82,63,57,0.84)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(37,43,51,0.64)] dark:text-[rgba(229,236,244,0.88)]" onClick={() => setIsOpen((value) => !value)} type="button">
         Actions
       </button>
       {isOpen && (
-        <div className="absolute left-0 top-20 z-20 grid min-w-40 gap-1 rounded-xl border border-white/35 bg-white/70 p-2 shadow-xl backdrop-blur-xl dark:border-white/20 dark:bg-slate-900/70">
+        <div className="absolute left-0 top-20 z-20 grid min-w-40 gap-1 rounded-xl border border-[rgba(233,214,202,0.45)] bg-[rgba(246,236,229,0.66)] p-2 shadow-[0_20px_30px_-24px_rgba(73,55,49,0.5)] backdrop-blur-[20px] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(40,46,56,0.76)]">
           {menuActions.map((action) => (
             <button
-              className="rounded-lg px-3 py-1.5 text-left text-sm text-slate-700 hover:bg-white/70 dark:text-slate-200 dark:hover:bg-slate-800/70"
+              className="rounded-lg px-3 py-1.5 text-left text-sm text-[rgba(88,68,61,0.84)] hover:bg-[rgba(248,240,234,0.62)] dark:text-[rgba(220,230,240,0.82)] dark:hover:bg-[rgba(58,66,77,0.76)]"
               key={action}
               onClick={() => {
                 setLastAction(action)
@@ -607,7 +607,7 @@ export const DropdownMenuPreview = () => {
           ))}
         </div>
       )}
-      <p className="text-sm text-sky-700 dark:text-sky-300">Last action: {lastAction}</p>
+      <p className="text-sm text-[rgba(115,84,73,0.86)] dark:text-[rgba(210,221,233,0.8)]">Last action: {lastAction}</p>
     </div>
   )
 }
@@ -626,7 +626,7 @@ export const BreadcrumbPreview = () => {
             <button
               className={`rounded-lg border px-2 py-1 text-xs font-semibold ${
                 activeIndex === index
-                  ? 'border-sky-400/50 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
+                  ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
                   : 'border-transparent text-slate-500 dark:text-slate-400'
               }`}
               onClick={() => setActiveIndex(index)}
@@ -650,15 +650,15 @@ export const PaginationPreview = () => {
     <div className="grid gap-3">
       <h3 className={titleText}>Pagination</h3>
       <div className="flex flex-wrap gap-2">
-        <button className="rounded-lg border border-white/35 bg-white/50 px-2.5 py-1 text-xs font-semibold dark:border-white/20 dark:bg-slate-900/45" onClick={() => setPage((current) => Math.max(1, current - 1))} type="button">
+        <button className="rounded-lg border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] px-2.5 py-1 text-xs font-semibold dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]" onClick={() => setPage((current) => Math.max(1, current - 1))} type="button">
           Prev
         </button>
         {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
           <button
             className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
               page === pageNumber
-                ? 'border-sky-400/50 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={pageNumber}
             onClick={() => setPage(pageNumber)}
@@ -667,7 +667,7 @@ export const PaginationPreview = () => {
             {pageNumber}
           </button>
         ))}
-        <button className="rounded-lg border border-white/35 bg-white/50 px-2.5 py-1 text-xs font-semibold dark:border-white/20 dark:bg-slate-900/45" onClick={() => setPage((current) => Math.min(totalPages, current + 1))} type="button">
+        <button className="rounded-lg border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] px-2.5 py-1 text-xs font-semibold dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]" onClick={() => setPage((current) => Math.min(totalPages, current + 1))} type="button">
           Next
         </button>
       </div>
@@ -685,7 +685,7 @@ export const CollapsiblePreview = () => {
         <span>{isExpanded ? 'Hide' : 'Show'}</span>
       </button>
       {isExpanded && (
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-sm text-[rgba(96,75,68,0.78)] dark:text-[rgba(203,214,226,0.76)]">
           Latest deployment includes command palette improvements and table sorting updates.
         </p>
       )}
@@ -712,8 +712,8 @@ export const AvatarStackPreview = () => {
           <button
             className={`h-9 w-9 rounded-full border text-xs font-bold ${
               activeMemberId === member.id
-                ? 'border-sky-400/55 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={member.id}
             onClick={() => setActiveMemberId(member.id)}
@@ -739,8 +739,8 @@ export const DatePickerPreview = () => {
           <button
             className={`rounded-md border py-1 text-xs font-semibold ${
               selectedDay === day
-                ? 'border-sky-400/55 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={day}
             onClick={() => setSelectedDay(day)}
@@ -761,21 +761,21 @@ export const SkeletonPreview = () => {
   return (
     <div className="grid gap-3">
       <h3 className={titleText}>Skeleton</h3>
-      <button className="w-fit rounded-xl border border-white/40 bg-white/55 px-3 py-2 text-sm font-semibold text-slate-700 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-100" onClick={() => setIsLoading((value) => !value)} type="button">
+      <button className="w-fit rounded-xl border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.46)] px-3 py-2 text-sm font-semibold text-[rgba(82,63,57,0.84)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(37,43,51,0.64)] dark:text-[rgba(229,236,244,0.88)]" onClick={() => setIsLoading((value) => !value)} type="button">
         {isLoading ? 'Show content' : 'Show loading'}
       </button>
       <div className={glassPanel}>
         {isLoading ? (
           <div className="grid gap-2">
-            <div className="h-9 w-9 animate-pulse rounded-full bg-white/70 dark:bg-slate-700/70" />
-            <div className="h-2 w-1/2 animate-pulse rounded-full bg-white/70 dark:bg-slate-700/70" />
-            <div className="h-2 animate-pulse rounded-full bg-white/70 dark:bg-slate-700/70" />
-            <div className="h-2 animate-pulse rounded-full bg-white/70 dark:bg-slate-700/70" />
+            <div className="h-9 w-9 animate-pulse rounded-full bg-[rgba(241,228,219,0.72)] dark:bg-[rgba(70,79,92,0.72)]" />
+            <div className="h-2 w-1/2 animate-pulse rounded-full bg-[rgba(241,228,219,0.72)] dark:bg-[rgba(70,79,92,0.72)]" />
+            <div className="h-2 animate-pulse rounded-full bg-[rgba(241,228,219,0.72)] dark:bg-[rgba(70,79,92,0.72)]" />
+            <div className="h-2 animate-pulse rounded-full bg-[rgba(241,228,219,0.72)] dark:bg-[rgba(70,79,92,0.72)]" />
           </div>
         ) : (
           <div>
             <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Design sync complete</h4>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">All UI blocks are up to date with the latest component states.</p>
+            <p className="mt-1 text-sm text-[rgba(96,75,68,0.78)] dark:text-[rgba(203,214,226,0.76)]">All UI blocks are up to date with the latest component states.</p>
           </div>
         )}
       </div>
@@ -812,23 +812,23 @@ export const ArAssistantDashboardPreview = () => {
 
   return (
     <div className="grid max-w-3xl gap-3">
-      <div className="flex items-center gap-3 rounded-2xl border border-white/35 bg-white/45 p-3 backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/45">
-        <span className="h-8 w-8 rounded-full bg-[radial-gradient(circle_at_40%_35%,#e0f2ff_0%,#73b4ff_30%,#5f75ff_62%,rgba(95,117,255,0.2)_100%)] shadow-[0_0_0_6px_rgba(125,180,255,0.15)]" />
+      <div className="flex items-center gap-3 rounded-2xl border border-[rgba(238,223,211,0.45)] bg-[rgba(223,205,193,0.38)] p-3 shadow-[0_20px_36px_-30px_rgba(70,53,45,0.35)] backdrop-blur-[18px] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)]">
+        <span className="h-8 w-8 rounded-full bg-[radial-gradient(circle_at_40%_35%,rgba(255,240,226,0.96)_0%,rgba(226,186,158,0.82)_32%,rgba(171,128,107,0.68)_66%,rgba(171,128,107,0.18)_100%)] shadow-[0_0_0_6px_rgba(198,160,137,0.2)]" />
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">Senti</p>
           <p className="text-sm text-slate-800 dark:text-slate-100">Good morning Dana, you have 5 meetings & 2 events.</p>
         </div>
       </div>
 
-      <section className="grid gap-3 rounded-3xl border border-white/35 bg-white/40 p-3 backdrop-blur-2xl dark:border-white/15 dark:bg-slate-900/40 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="grid gap-3 rounded-3xl border border-[rgba(238,223,211,0.45)] bg-[rgba(219,198,184,0.3)] p-3 backdrop-blur-[20px] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)] lg:grid-cols-[1.05fr_0.95fr]">
         <div className="grid gap-3">
           <div className="grid grid-cols-5 gap-2">
             {arWeekdayOptions.map((item) => (
               <button
                 className={`rounded-xl border px-2 py-2 text-center ${
                   selectedDay === item.day
-                    ? 'border-sky-400/55 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                    : 'border-white/35 bg-white/50 text-slate-600 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-300'
+                    ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                    : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
                 }`}
                 key={item.day}
                 onClick={() => setSelectedDay(item.day)}
@@ -843,7 +843,7 @@ export const ArAssistantDashboardPreview = () => {
             {arAgendaRows.map((row) => (
               <div className="grid grid-cols-[44px_1fr] items-center gap-2" key={`${row.hour}-${row.title}`}>
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{row.hour}</span>
-                <div className="rounded-xl border border-white/35 bg-white/50 px-3 py-2 dark:border-white/20 dark:bg-slate-900/45">
+                <div className="rounded-xl border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] px-3 py-2 dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]">
                   <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{row.title}</p>
                   <small className="text-xs text-slate-500 dark:text-slate-400">{row.time}</small>
                 </div>
@@ -867,7 +867,7 @@ export const ArAssistantDashboardPreview = () => {
             <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">22 new messages about Product Launch and Mom’s Birthday Party</p>
             <ul className="mt-2 grid max-h-44 gap-1 overflow-auto">
               {arMessageRows.map((row) => (
-                <li className="rounded-lg border border-white/30 bg-white/45 px-2.5 py-1.5 text-[11px] text-slate-600 dark:border-white/15 dark:bg-slate-800/45 dark:text-slate-300" key={row}>
+                <li className="rounded-lg border border-[rgba(233,214,202,0.34)] bg-[rgba(245,234,226,0.34)] px-2.5 py-1.5 text-[11px] text-[rgba(99,76,70,0.74)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.62)] dark:text-[rgba(197,208,220,0.74)]" key={row}>
                   {row}
                 </li>
               ))}
@@ -886,7 +886,7 @@ const clockCities = [
 ] as const
 
 const widgetCardClass =
-  'relative overflow-hidden rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 shadow-[0_22px_38px_-30px_rgba(70,53,45,0.45)] backdrop-blur-[20px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgba(245,232,222,0.58)] hover:shadow-[0_28px_42px_-28px_rgba(76,58,49,0.52)] active:translate-y-0 active:shadow-[inset_0_2px_8px_rgba(72,54,47,0.2)] dark:border-[rgba(218,195,180,0.25)] dark:bg-[rgba(92,74,66,0.42)]'
+  'relative overflow-hidden rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 shadow-[0_22px_38px_-30px_rgba(70,53,45,0.45)] backdrop-blur-[20px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[rgba(245,232,222,0.58)] hover:shadow-[0_28px_42px_-28px_rgba(76,58,49,0.52)] active:translate-y-0 active:shadow-[inset_0_2px_8px_rgba(72,54,47,0.2)] dark:border-[rgba(180,192,206,0.3)] dark:bg-[rgba(31,36,43,0.62)]'
 
 export const GlassClockPreview = () => {
   const [now, setNow] = useState(() => new Date())
@@ -922,21 +922,21 @@ export const GlassClockPreview = () => {
     <div className="grid max-w-md gap-3">
       <div className="flex items-center justify-between">
         <h3 className={titleText}>Glass Clock</h3>
-        <span className="rounded-full border border-[rgba(233,214,202,0.45)] bg-[rgba(245,234,226,0.42)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[rgba(99,76,70,0.74)] dark:border-[rgba(216,191,176,0.24)] dark:bg-[rgba(95,76,68,0.42)] dark:text-[rgba(228,208,196,0.66)]">
+        <span className="rounded-full border border-[rgba(233,214,202,0.45)] bg-[rgba(245,234,226,0.42)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[rgba(99,76,70,0.74)] dark:border-[rgba(179,190,204,0.28)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(192,205,217,0.72)]">
           Live
         </span>
       </div>
 
       <article className={widgetCardClass}>
         <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-white/35 dark:bg-white/15" />
-        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[rgba(105,82,73,0.78)] dark:text-[rgba(231,211,199,0.62)]">
+        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[rgba(105,82,73,0.78)] dark:text-[rgba(188,201,214,0.68)]">
           {city.label}
         </p>
-        <p className="mt-1 text-sm text-[rgba(97,77,70,0.78)] dark:text-[rgba(231,211,199,0.66)]">{dateString}</p>
+        <p className="mt-1 text-sm text-[rgba(97,77,70,0.78)] dark:text-[rgba(194,206,218,0.72)]">{dateString}</p>
 
         <div className="mt-4 grid place-items-center">
-          <div className="grid h-52 w-52 place-items-center rounded-[1.6rem] bg-[rgba(236,223,212,0.28)] backdrop-blur-[16px] dark:bg-[rgba(125,103,92,0.22)]">
-            <div className="relative h-40 w-40 rounded-full bg-[rgba(248,239,231,0.36)] dark:bg-[rgba(163,138,125,0.18)]">
+          <div className="grid h-52 w-52 place-items-center rounded-[1.6rem] bg-[rgba(236,223,212,0.28)] backdrop-blur-[16px] dark:bg-[rgba(68,76,88,0.3)]">
+            <div className="relative h-40 w-40 rounded-full bg-[rgba(248,239,231,0.36)] dark:bg-[rgba(84,93,107,0.26)]">
               {Array.from({ length: 12 }, (_, index) => (
                 <span
                   className="absolute left-1/2 top-1/2 h-1.5 w-px origin-bottom bg-[rgba(103,79,71,0.34)] dark:bg-[rgba(238,218,205,0.28)]"
@@ -954,7 +954,7 @@ export const GlassClockPreview = () => {
                 { label: '9', x: '10%', y: '50%' },
               ].map((numeral) => (
                 <span
-                  className="absolute -translate-x-1/2 -translate-y-1/2 text-[10px] font-medium text-[rgba(99,75,68,0.42)] dark:text-[rgba(235,216,204,0.36)]"
+                  className="absolute -translate-x-1/2 -translate-y-1/2 text-[10px] font-medium text-[rgba(99,75,68,0.42)] dark:text-[rgba(149,165,181,0.46)]"
                   key={numeral.label}
                   style={{ left: numeral.x, top: numeral.y }}
                 >
@@ -979,18 +979,18 @@ export const GlassClockPreview = () => {
           </div>
         </div>
 
-        <p className="mt-3 text-center text-[11px] font-medium tracking-[0.08em] text-[rgba(103,79,71,0.7)] dark:text-[rgba(238,218,205,0.58)]">
+        <p className="mt-3 text-center text-[11px] font-medium tracking-[0.08em] text-[rgba(103,79,71,0.7)] dark:text-[rgba(179,194,209,0.66)]">
           {timeString}
         </p>
       </article>
 
-      <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(213,188,173,0.22)] dark:bg-[rgba(98,80,72,0.4)]">
+      <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
         {clockCities.map((entry) => (
           <button
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-200 ${
               cityId === entry.id
-                ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(134,110,98,0.52)] dark:text-[rgba(245,231,222,0.9)]'
-                : 'text-[rgba(105,82,73,0.72)] dark:text-[rgba(227,207,194,0.62)]'
+                ? 'bg-[rgba(247,239,233,0.68)] text-[rgba(77,58,52,0.9)] dark:bg-[rgba(58,66,77,0.7)] dark:text-[rgba(236,241,247,0.92)]'
+                : 'text-[rgba(105,82,73,0.72)] dark:text-[rgba(185,198,211,0.68)]'
             }`}
             key={entry.id}
             onClick={() => setCityId(entry.id)}
@@ -1042,17 +1042,17 @@ export const MusicLauncherPreview = () => {
 
       <article className={widgetCardClass}>
         <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-white/35 dark:bg-white/15" />
-        <div className="grid min-h-[14.5rem] grid-rows-[auto_1fr_auto] gap-4 rounded-[1.55rem] border border-[rgba(236,220,208,0.34)] bg-[rgba(236,223,212,0.28)] p-4 backdrop-blur-[18px] dark:border-[rgba(216,191,176,0.16)] dark:bg-[rgba(117,96,86,0.26)]">
+        <div className="grid min-h-[14.5rem] grid-rows-[auto_1fr_auto] gap-4 rounded-[1.55rem] border border-[rgba(236,220,208,0.34)] bg-[rgba(236,223,212,0.28)] p-4 backdrop-blur-[18px] dark:border-[rgba(168,179,193,0.2)] dark:bg-[rgba(62,70,82,0.32)]">
           <header className="grid grid-cols-[3.4rem_1fr_auto] items-start gap-3">
-            <div className="h-14 w-14 rounded-2xl border border-[rgba(232,212,200,0.42)] bg-[linear-gradient(145deg,rgba(201,173,158,0.72),rgba(152,123,110,0.72))] shadow-[inset_0_1px_0_rgba(255,255,255,0.26)] dark:border-[rgba(223,196,181,0.22)]" />
+            <div className="h-14 w-14 rounded-2xl border border-[rgba(232,212,200,0.42)] bg-[linear-gradient(145deg,rgba(201,173,158,0.72),rgba(152,123,110,0.72))] shadow-[inset_0_1px_0_rgba(255,255,255,0.26)] dark:border-[rgba(182,194,208,0.28)]" />
             <div className="pt-0.5">
-              <p className="text-sm font-semibold tracking-tight text-[rgba(63,49,45,0.92)] dark:text-[rgba(242,227,219,0.9)]">
+              <p className="text-sm font-semibold tracking-tight text-[rgba(63,49,45,0.92)] dark:text-[rgba(236,241,247,0.92)]">
                 {activeTrack.title}
               </p>
-              <p className="mt-0.5 text-xs text-[rgba(97,77,71,0.75)] dark:text-[rgba(231,211,199,0.66)]">{activeTrack.artist}</p>
+              <p className="mt-0.5 text-xs text-[rgba(97,77,71,0.75)] dark:text-[rgba(194,206,218,0.72)]">{activeTrack.artist}</p>
             </div>
             <button
-              className="h-7 w-7 rounded-full border border-[rgba(233,214,202,0.45)] bg-[rgba(248,239,233,0.42)] text-[11px] text-[rgba(90,70,64,0.78)] transition-colors duration-200 hover:bg-[rgba(248,239,233,0.58)] dark:border-[rgba(216,191,176,0.22)] dark:bg-[rgba(93,76,68,0.52)] dark:text-[rgba(233,214,202,0.72)]"
+              className="h-7 w-7 rounded-full border border-[rgba(233,214,202,0.45)] bg-[rgba(248,239,233,0.42)] text-[11px] text-[rgba(90,70,64,0.78)] transition-colors duration-200 hover:bg-[rgba(248,239,233,0.58)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(34,40,48,0.66)] dark:text-[rgba(202,214,226,0.78)]"
               type="button"
             >
               ◌
@@ -1060,13 +1060,13 @@ export const MusicLauncherPreview = () => {
           </header>
 
           <div className="grid content-center gap-2">
-            <div className="h-1.5 rounded-full bg-[rgba(248,239,233,0.45)] dark:bg-[rgba(88,70,63,0.58)]">
+            <div className="h-1.5 rounded-full bg-[rgba(248,239,233,0.45)] dark:bg-[rgba(45,52,62,0.68)]">
               <div
                 className="h-full rounded-full bg-[rgba(146,112,100,0.58)] transition-all duration-200"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] text-[rgba(99,76,70,0.72)] dark:text-[rgba(229,209,197,0.62)]">
+            <div className="flex items-center justify-between text-[11px] text-[rgba(99,76,70,0.72)] dark:text-[rgba(186,199,212,0.68)]">
               <span>{formatTime(playedSeconds)}</span>
               <span>{formatTime(activeTrack.length)}</span>
             </div>
@@ -1074,7 +1074,7 @@ export const MusicLauncherPreview = () => {
 
           <footer className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
             <button
-              className="rounded-full border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-1.5 text-[12px] text-[rgba(85,66,60,0.78)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.5)] active:shadow-[inset_0_2px_6px_rgba(70,50,43,0.22)] dark:border-[rgba(216,191,176,0.22)] dark:bg-[rgba(93,76,68,0.5)] dark:text-[rgba(233,214,202,0.68)]"
+              className="rounded-full border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-1.5 text-[12px] text-[rgba(85,66,60,0.78)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.5)] active:shadow-[inset_0_2px_6px_rgba(70,50,43,0.22)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(34,40,48,0.64)] dark:text-[rgba(197,208,220,0.74)]"
               onClick={() => {
                 const currentIndex = trackList.findIndex((track) => track.id === activeTrackId)
                 const previousIndex = (currentIndex - 1 + trackList.length) % trackList.length
@@ -1086,14 +1086,14 @@ export const MusicLauncherPreview = () => {
               ‹‹
             </button>
             <button
-              className="rounded-full border border-[rgba(233,214,202,0.42)] bg-[rgba(248,239,233,0.44)] px-4 py-1.5 text-[12px] font-medium text-[rgba(83,63,57,0.86)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.6)] active:shadow-[inset_0_2px_6px_rgba(70,50,43,0.24)] dark:border-[rgba(216,191,176,0.24)] dark:bg-[rgba(98,80,72,0.58)] dark:text-[rgba(236,220,212,0.82)]"
+              className="rounded-full border border-[rgba(233,214,202,0.42)] bg-[rgba(248,239,233,0.44)] px-4 py-1.5 text-[12px] font-medium text-[rgba(83,63,57,0.86)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.6)] active:shadow-[inset_0_2px_6px_rgba(70,50,43,0.24)] dark:border-[rgba(179,190,204,0.28)] dark:bg-[rgba(52,60,71,0.72)] dark:text-[rgba(222,231,241,0.86)]"
               onClick={() => setIsPlaying((value) => !value)}
               type="button"
             >
               {isPlaying ? 'Pause' : 'Play'}
             </button>
             <button
-              className="rounded-full border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-1.5 text-[12px] text-[rgba(85,66,60,0.78)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.5)] active:shadow-[inset_0_2px_6px_rgba(70,50,43,0.22)] dark:border-[rgba(216,191,176,0.22)] dark:bg-[rgba(93,76,68,0.5)] dark:text-[rgba(233,214,202,0.68)]"
+              className="rounded-full border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-1.5 text-[12px] text-[rgba(85,66,60,0.78)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.5)] active:shadow-[inset_0_2px_6px_rgba(70,50,43,0.22)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(34,40,48,0.64)] dark:text-[rgba(197,208,220,0.74)]"
               onClick={() => {
                 const currentIndex = trackList.findIndex((track) => track.id === activeTrackId)
                 const nextIndex = (currentIndex + 1) % trackList.length
@@ -1113,8 +1113,8 @@ export const MusicLauncherPreview = () => {
           <button
             className={`rounded-2xl border px-3 py-2 text-left transition-colors duration-200 ${
               activeTrackId === track.id
-                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(216,191,176,0.3)] dark:bg-[rgba(105,84,75,0.58)] dark:text-[rgba(236,220,212,0.86)]'
-                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(216,191,176,0.2)] dark:bg-[rgba(95,76,68,0.42)] dark:text-[rgba(228,208,196,0.68)]'
+                ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
             }`}
             key={track.id}
             onClick={() => {
@@ -1128,6 +1128,484 @@ export const MusicLauncherPreview = () => {
           </button>
         ))}
       </div>
+    </div>
+  )
+}
+
+const glassToggleBase = 'rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all duration-200'
+const glassToggleActive =
+  'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+const glassToggleInactive =
+  'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] text-[rgba(96,75,68,0.76)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(197,208,220,0.74)]'
+
+const actionSheetCommands = [
+  { id: 'john-snow-deploy', group: 'Actions', label: 'Deploy latest branch', hint: '⌘D' },
+  { id: 'john-snow-audit', group: 'Actions', label: 'Run UI audit', hint: '⌘U' },
+  { id: 'john-snow-theme', group: 'Preferences', label: 'Switch warm glass theme', hint: '⌘T' },
+  { id: 'john-snow-team', group: 'Navigation', label: 'Open team board', hint: '⌘K' },
+]
+
+export const CommandActionSheetPreview = () => {
+  const [query, setQuery] = useState('')
+  const [activeCommand, setActiveCommand] = useState(actionSheetCommands[0].id)
+
+  const filtered = actionSheetCommands.filter((command) =>
+    `${command.label} ${command.group}`.toLowerCase().includes(query.toLowerCase()),
+  )
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Command Action Sheet</h3>
+      <input className={inputClass} onChange={(event) => setQuery(event.target.value)} placeholder="Search command..." value={query} />
+      <div className="grid gap-2">
+        {filtered.map((command) => (
+          <button
+            className={`grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-2xl border px-3 py-2 text-left transition-all duration-200 ${
+              activeCommand === command.id ? glassToggleActive : glassToggleInactive
+            }`}
+            key={command.id}
+            onClick={() => setActiveCommand(command.id)}
+            type="button"
+          >
+            <span className="rounded-lg border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.44)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(37,43,51,0.64)]">
+              {command.group}
+            </span>
+            <span className="text-sm font-medium">{command.label}</span>
+            <span className="text-[11px] opacity-80">{command.hint}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const filterOptions = ['Glass', 'Dashboard', 'Widget', 'Form', 'Analytics', 'Compact']
+
+export const FilterChipsPreview = () => {
+  const [activeFilters, setActiveFilters] = useState<string[]>(['Glass', 'Widget'])
+
+  const toggleFilter = (filter: string) => {
+    setActiveFilters((current) =>
+      current.includes(filter) ? current.filter((entry) => entry !== filter) : [...current, filter],
+    )
+  }
+
+  return (
+    <div className="grid gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className={titleText}>Filter Chips</h3>
+        <button
+          className={`${glassToggleBase} ${glassToggleInactive}`}
+          onClick={() => setActiveFilters([])}
+          type="button"
+        >
+          Clear
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {filterOptions.map((filter) => {
+          const active = activeFilters.includes(filter)
+          return (
+            <button
+              className={`${glassToggleBase} ${active ? glassToggleActive : glassToggleInactive}`}
+              key={filter}
+              onClick={() => toggleFilter(filter)}
+              type="button"
+            >
+              {filter}
+            </button>
+          )
+        })}
+      </div>
+      <p className={softText}>Selected: {activeFilters.length ? activeFilters.join(', ') : 'None'}</p>
+    </div>
+  )
+}
+
+const statMetricData = {
+  week: [34, 52, 44, 60, 56],
+  month: [42, 58, 62, 55, 68],
+} as const
+
+export const StatCardPreview = () => {
+  const [period, setPeriod] = useState<'week' | 'month'>('week')
+  const values = statMetricData[period]
+  const total = values.reduce((sum, value) => sum + value, 0)
+
+  return (
+    <div className="grid gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className={titleText}>Stat Card</h3>
+        <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
+          {(['week', 'month'] as const).map((entry) => (
+            <button
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${
+                period === entry ? glassToggleActive : 'text-slate-500 dark:text-slate-400'
+              }`}
+              key={entry}
+              onClick={() => setPeriod(entry)}
+              type="button"
+            >
+              {entry}
+            </button>
+          ))}
+        </div>
+      </div>
+      <article className={glassPanel}>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Revenue total</p>
+        <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">${total}K</p>
+        <div className="mt-3 grid grid-cols-5 items-end gap-1.5">
+          {values.map((value, index) => (
+            <div className="grid justify-items-center gap-1" key={`${period}-${index}`}>
+              <div
+                className="w-full rounded-md border border-[rgba(221,194,176,0.48)] bg-gradient-to-b from-[rgba(229,205,188,0.9)] to-[rgba(151,117,101,0.78)]"
+                style={{ height: `${value}%` }}
+              />
+              <span className="text-[10px] text-[rgba(103,79,71,0.7)] dark:text-[rgba(179,194,209,0.66)]">
+                {index + 1}
+              </span>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  )
+}
+
+const cityWeatherOptions = [
+  { id: 'winterfell', city: 'Winterfell', temp: 47, condition: 'Cloudy', forecast: [44, 46, 49] },
+  { id: 'dragonstone', city: 'Dragonstone', temp: 62, condition: 'Sunny', forecast: [60, 63, 65] },
+  { id: 'kings-landing', city: 'King’s Landing', temp: 58, condition: 'Windy', forecast: [57, 59, 60] },
+]
+
+export const WeatherWidgetPreview = () => {
+  const [activeCityId, setActiveCityId] = useState(cityWeatherOptions[0].id)
+  const activeCity = cityWeatherOptions.find((city) => city.id === activeCityId) ?? cityWeatherOptions[0]
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Weather Widget</h3>
+      <article className={widgetCardClass}>
+        <p className="text-xs text-[rgba(99,76,70,0.72)] dark:text-[rgba(186,199,212,0.68)]">{activeCity.city}</p>
+        <p className="mt-1 text-4xl font-medium tracking-tight text-[rgba(73,55,49,0.9)] dark:text-[rgba(233,238,244,0.9)]">
+          {activeCity.temp}°
+        </p>
+        <p className="mt-1 text-sm text-[rgba(97,77,71,0.75)] dark:text-[rgba(194,206,218,0.72)]">{activeCity.condition}</p>
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {activeCity.forecast.map((value, index) => (
+            <div className={glassPanel} key={`${activeCity.id}-${index}`}>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">+{index + 1}d</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{value}°</p>
+            </div>
+          ))}
+        </div>
+      </article>
+      <div className="flex flex-wrap gap-2">
+        {cityWeatherOptions.map((city) => (
+          <button
+            className={`${glassToggleBase} ${activeCityId === city.id ? glassToggleActive : glassToggleInactive}`}
+            key={city.id}
+            onClick={() => setActiveCityId(city.id)}
+            type="button"
+          >
+            {city.city}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const profileStatuses = ['Available', 'Focus', 'Away'] as const
+
+export const ProfileCardPreview = () => {
+  const [status, setStatus] = useState<(typeof profileStatuses)[number]>('Available')
+  const [lastAction, setLastAction] = useState('None')
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Profile Card</h3>
+      <article className={widgetCardClass}>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.44)] text-sm font-semibold text-[rgba(80,62,56,0.86)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(37,43,51,0.64)] dark:text-[rgba(229,236,244,0.88)]">
+              SS
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-[rgba(73,55,49,0.9)] dark:text-[rgba(233,238,244,0.9)]">Sansa Stark</p>
+              <p className="text-xs text-[rgba(97,77,71,0.75)] dark:text-[rgba(194,206,218,0.72)]">Head of Product</p>
+            </div>
+          </div>
+          <span className="rounded-full border border-[rgba(233,214,202,0.4)] bg-[rgba(245,234,226,0.38)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[rgba(99,76,70,0.72)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)] dark:text-[rgba(186,199,212,0.68)]">
+            {status}
+          </span>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {profileStatuses.map((entry) => (
+            <button
+              className={`${glassToggleBase} ${status === entry ? glassToggleActive : glassToggleInactive}`}
+              key={entry}
+              onClick={() => setStatus(entry)}
+              type="button"
+            >
+              {entry}
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            className="rounded-xl border border-[rgba(233,214,202,0.42)] bg-[rgba(248,239,233,0.44)] px-3 py-2 text-sm font-medium text-[rgba(83,63,57,0.86)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.6)] dark:border-[rgba(179,190,204,0.28)] dark:bg-[rgba(52,60,71,0.72)] dark:text-[rgba(222,231,241,0.86)]"
+            onClick={() => setLastAction('Message')}
+            type="button"
+          >
+            Message
+          </button>
+          <button
+            className="rounded-xl border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-2 text-sm text-[rgba(85,66,60,0.78)] transition-all duration-200 hover:bg-[rgba(248,239,233,0.5)] dark:border-[rgba(176,187,201,0.26)] dark:bg-[rgba(34,40,48,0.64)] dark:text-[rgba(197,208,220,0.74)]"
+            onClick={() => setLastAction('Follow')}
+            type="button"
+          >
+            Follow
+          </button>
+        </div>
+      </article>
+      <p className={softText}>Last action: {lastAction}</p>
+    </div>
+  )
+}
+
+const timelineEvents = [
+  { id: 'john-snow-kickoff', title: 'Kickoff review', time: '08:00' },
+  { id: 'john-snow-sync', title: 'Design sync', time: '10:30' },
+  { id: 'john-snow-build', title: 'Build check', time: '13:00' },
+  { id: 'john-snow-release', title: 'Release gate', time: '16:20' },
+]
+
+export const TimelinePreview = () => {
+  const [activeEventId, setActiveEventId] = useState(timelineEvents[1].id)
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Timeline</h3>
+      <div className="relative grid gap-2 pl-4">
+        <span className="pointer-events-none absolute bottom-3 left-[0.42rem] top-3 w-px bg-[rgba(160,128,112,0.32)] dark:bg-[rgba(136,151,168,0.34)]" />
+        {timelineEvents.map((event) => (
+          <button
+            className={`relative grid gap-0.5 rounded-2xl border px-3 py-2 text-left transition-all duration-200 ${
+              activeEventId === event.id ? glassToggleActive : glassToggleInactive
+            }`}
+            key={event.id}
+            onClick={() => setActiveEventId(event.id)}
+            type="button"
+          >
+            <span
+              className={`absolute -left-[1.08rem] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border ${
+                activeEventId === event.id
+                  ? 'border-[rgba(205,171,151,0.72)] bg-[rgba(216,183,164,0.86)]'
+                  : 'border-[rgba(181,153,138,0.56)] bg-[rgba(237,224,215,0.82)] dark:border-[rgba(162,176,192,0.56)] dark:bg-[rgba(74,84,98,0.82)]'
+              }`}
+            />
+            <p className="text-sm font-semibold">{event.title}</p>
+            <p className="text-xs opacity-80">{event.time}</p>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const deviceRowsInitial = [
+  { id: 'john-snow-phone', name: 'John Snow iPhone', battery: 82, on: true },
+  { id: 'john-snow-watch', name: 'John Snow Watch', battery: 64, on: true },
+  { id: 'john-snow-airpods', name: 'John Snow AirPods', battery: 34, on: false },
+]
+
+export const DeviceCardPreview = () => {
+  const [devices, setDevices] = useState(deviceRowsInitial)
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Device Card</h3>
+      <div className="grid gap-2">
+        {devices.map((device) => (
+          <article className={`${glassPanel} grid grid-cols-[1fr_auto] items-center gap-2`} key={device.id}>
+            <div>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{device.name}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Battery {device.battery}%</p>
+            </div>
+            <button
+              className={`h-6 w-11 rounded-full border p-0.5 transition-all ${
+                device.on
+                  ? 'border-[rgba(233,214,202,0.5)] bg-[rgba(217,186,165,0.6)] dark:border-[rgba(182,193,207,0.3)] dark:bg-[rgba(88,102,119,0.62)]'
+                  : 'border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.38)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]'
+              }`}
+              onClick={() =>
+                setDevices((current) =>
+                  current.map((entry) => (entry.id === device.id ? { ...entry, on: !entry.on } : entry)),
+                )
+              }
+              type="button"
+            >
+              <span
+                className={`block h-4 w-4 rounded-full bg-[rgba(255,247,242,0.92)] transition-transform dark:bg-[rgba(238,218,205,0.82)] ${
+                  device.on ? 'translate-x-5' : 'translate-x-0'
+                }`}
+              />
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const fileRows = [
+  { id: 'john-snow-pitch', name: 'JohnSnow-Pitch.pdf', size: '2.4 MB' },
+  { id: 'john-snow-kit', name: 'JohnSnow-Brand.zip', size: '18.9 MB' },
+  { id: 'john-snow-notes', name: 'JohnSnow-Notes.md', size: '84 KB' },
+]
+
+export const FileCardPreview = () => {
+  const [activeFileId, setActiveFileId] = useState(fileRows[0].id)
+  const [lastAction, setLastAction] = useState('Preview')
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>File Card</h3>
+      <div className="grid gap-2">
+        {fileRows.map((file) => (
+          <button
+            className={`grid grid-cols-[1fr_auto] items-center gap-2 rounded-2xl border px-3 py-2 text-left transition-all duration-200 ${
+              activeFileId === file.id ? glassToggleActive : glassToggleInactive
+            }`}
+            key={file.id}
+            onClick={() => setActiveFileId(file.id)}
+            type="button"
+          >
+            <div>
+              <p className="text-sm font-semibold">{file.name}</p>
+              <p className="text-xs opacity-80">{file.size}</p>
+            </div>
+            <span className="text-[11px] opacity-80">⋯</span>
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          className={`${glassToggleBase} ${glassToggleActive}`}
+          onClick={() => setLastAction('Preview')}
+          type="button"
+        >
+          Preview
+        </button>
+        <button
+          className={`${glassToggleBase} ${glassToggleInactive}`}
+          onClick={() => setLastAction('Download')}
+          type="button"
+        >
+          Download
+        </button>
+      </div>
+      <p className={softText}>Last action: {lastAction}</p>
+    </div>
+  )
+}
+
+export const MetricRingPreview = () => {
+  const [progressValue, setProgressValue] = useState(72)
+  const [goal, setGoal] = useState<'focus' | 'balance'>('focus')
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Metric Ring</h3>
+      <article className={`${widgetCardClass} grid place-items-center gap-4`}>
+        <div
+          className="grid h-36 w-36 place-items-center rounded-full border border-[rgba(233,214,202,0.42)] bg-[conic-gradient(rgba(171,130,113,0.72)_0deg,rgba(171,130,113,0.72)_calc(var(--metric)*1deg),rgba(247,238,232,0.35)_calc(var(--metric)*1deg),rgba(247,238,232,0.35)_360deg)] p-3 dark:border-[rgba(176,187,201,0.28)] dark:bg-[conic-gradient(rgba(110,130,152,0.72)_0deg,rgba(110,130,152,0.72)_calc(var(--metric)*1deg),rgba(52,60,71,0.7)_calc(var(--metric)*1deg),rgba(52,60,71,0.7)_360deg)]"
+          style={{ ['--metric' as string]: (progressValue / 100) * 360 }}
+        >
+          <div className="grid h-full w-full place-items-center rounded-full bg-[rgba(247,238,232,0.58)] text-center dark:bg-[rgba(37,43,51,0.72)]">
+            <p className="text-2xl font-semibold text-[rgba(76,58,52,0.9)] dark:text-[rgba(232,238,245,0.9)]">{progressValue}%</p>
+            <p className="text-[10px] uppercase tracking-[0.08em] text-[rgba(99,76,70,0.72)] dark:text-[rgba(186,199,212,0.68)]">
+              {goal}
+            </p>
+          </div>
+        </div>
+        <input
+          className="w-full accent-[rgba(165,126,110,0.8)]"
+          max={100}
+          min={0}
+          onChange={(event) => setProgressValue(Number(event.target.value))}
+          type="range"
+          value={progressValue}
+        />
+      </article>
+      <div className="inline-flex rounded-xl border border-[rgba(228,210,198,0.45)] bg-[rgba(225,206,193,0.35)] p-1 backdrop-blur-[18px] dark:border-[rgba(174,186,200,0.26)] dark:bg-[rgba(39,45,53,0.56)]">
+        {(['focus', 'balance'] as const).map((entry) => (
+          <button
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-wide ${
+              goal === entry ? glassToggleActive : 'text-slate-500 dark:text-slate-400'
+            }`}
+            key={entry}
+            onClick={() => setGoal(entry)}
+            type="button"
+          >
+            {entry}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const settingsTilesInitial = [
+  { id: 'john-snow-wifi', label: 'Wi-Fi', enabled: true },
+  { id: 'john-snow-bluetooth', label: 'Bluetooth', enabled: true },
+  { id: 'john-snow-focus', label: 'Focus', enabled: false },
+  { id: 'john-snow-airdrop', label: 'AirDrop', enabled: false },
+]
+
+export const QuickSettingsPanelPreview = () => {
+  const [settings, setSettings] = useState(settingsTilesInitial)
+  const [brightness, setBrightness] = useState(62)
+
+  return (
+    <div className="grid gap-3">
+      <h3 className={titleText}>Quick Settings Panel</h3>
+      <article className={widgetCardClass}>
+        <div className="grid grid-cols-2 gap-2">
+          {settings.map((setting) => (
+            <button
+              className={`rounded-2xl border px-3 py-3 text-left transition-all duration-200 ${
+                setting.enabled ? glassToggleActive : glassToggleInactive
+              }`}
+              key={setting.id}
+              onClick={() =>
+                setSettings((current) =>
+                  current.map((entry) => (entry.id === setting.id ? { ...entry, enabled: !entry.enabled } : entry)),
+                )
+              }
+              type="button"
+            >
+              <p className="text-sm font-semibold">{setting.label}</p>
+              <p className="text-[11px] opacity-80">{setting.enabled ? 'On' : 'Off'}</p>
+            </button>
+          ))}
+        </div>
+        <div className="mt-3 rounded-2xl border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.34)] p-3 dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]">
+          <div className="mb-2 flex items-center justify-between text-xs text-[rgba(99,76,70,0.72)] dark:text-[rgba(186,199,212,0.68)]">
+            <span>Brightness</span>
+            <span>{brightness}%</span>
+          </div>
+          <input
+            className="w-full accent-[rgba(165,126,110,0.8)]"
+            max={100}
+            min={0}
+            onChange={(event) => setBrightness(Number(event.target.value))}
+            type="range"
+            value={brightness}
+          />
+        </div>
+      </article>
     </div>
   )
 }

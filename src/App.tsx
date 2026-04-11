@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { BlockCard } from './components/blocks/BlockCard'
 import { BlockViewer } from './components/blocks/BlockViewer'
 import { ThemeToggle } from './components/ui/ThemeToggle'
@@ -12,6 +12,7 @@ const App = () => {
   const [isCodeVisible, setIsCodeVisible] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [activeSidebarId, setActiveSidebarId] = useState('')
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null)
 
   const filteredBlocks = useMemo(() => {
     const normalizedQuery = searchTerm.trim().toLowerCase()
@@ -38,6 +39,7 @@ const App = () => {
   }, [activeSidebarId, filteredBlocks])
 
   useEffect(() => {
+    const scrollRoot = scrollContainerRef.current
     const sectionElements = filteredBlocks
       .map((block) => document.getElementById(`block-${block.id}`))
       .filter((element): element is HTMLElement => element !== null)
@@ -57,8 +59,9 @@ const App = () => {
         }
       },
       {
-        rootMargin: '-20% 0px -68% 0px',
-        threshold: [0.2, 0.45, 0.7],
+        root: scrollRoot,
+        rootMargin: '-16% 0px -16% 0px',
+        threshold: [0.25, 0.5, 0.75],
       },
     )
 
@@ -77,54 +80,69 @@ const App = () => {
     setIsCodeVisible(false)
   }
 
-  return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(60rem_35rem_at_-10%_-20%,rgba(138,196,255,0.45),transparent_72%),radial-gradient(45rem_30rem_at_110%_5%,rgba(191,145,255,0.35),transparent_68%),linear-gradient(180deg,#e5eefb_0%,#d8e3f2_100%)] text-slate-900 dark:bg-[radial-gradient(60rem_35rem_at_-10%_-20%,rgba(65,126,255,0.25),transparent_72%),radial-gradient(45rem_30rem_at_110%_5%,rgba(171,100,255,0.18),transparent_68%),linear-gradient(180deg,#0f172a_0%,#111d31_100%)] dark:text-slate-100">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(55rem_30rem_at_12%_-10%,rgba(255,255,255,0.45),transparent_74%),radial-gradient(40rem_26rem_at_88%_8%,rgba(151,191,255,0.28),transparent_72%)]" />
+  const scrollToBlock = (blockId: string) => {
+    const blockSection = document.getElementById(`block-${blockId}`)
+    if (!blockSection) {
+      return
+    }
 
-      <main className="relative mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-8">
-        <aside className="fixed left-0 top-0 z-40 hidden h-screen w-72 overflow-y-auto border-r border-white/30 bg-white/35 p-4 shadow-[0_30px_50px_-40px_rgba(15,23,42,0.5)] backdrop-blur-2xl dark:border-white/15 dark:bg-slate-900/35 lg:block">
+    setActiveSidebarId(blockId)
+    blockSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <div className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(60rem_35rem_at_-10%_-20%,rgba(229,206,188,0.45),transparent_72%),radial-gradient(45rem_30rem_at_110%_5%,rgba(213,173,165,0.32),transparent_68%),linear-gradient(180deg,#f3ece6_0%,#e8ddd3_100%)] text-slate-900 dark:bg-[radial-gradient(60rem_35rem_at_-10%_-20%,rgba(92,118,145,0.28),transparent_72%),radial-gradient(45rem_30rem_at_110%_5%,rgba(66,84,104,0.24),transparent_68%),linear-gradient(180deg,#0f141a_0%,#171e27_100%)] dark:text-slate-100">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(55rem_30rem_at_12%_-10%,rgba(255,248,242,0.46),transparent_74%),radial-gradient(40rem_26rem_at_88%_8%,rgba(214,182,164,0.26),transparent_72%)] dark:bg-[radial-gradient(55rem_30rem_at_12%_-10%,rgba(245,249,255,0.3),transparent_74%),radial-gradient(40rem_26rem_at_88%_8%,rgba(122,152,183,0.2),transparent_72%)]" />
+
+      <main className="relative mx-auto h-screen max-w-[1400px] overflow-hidden px-4 py-6 sm:px-8 sm:py-8">
+        <aside className="fixed left-0 top-0 z-40 hidden h-screen w-72 grid-rows-[auto_1fr] overflow-hidden border-r border-[rgba(238,223,211,0.46)] bg-[rgba(223,205,193,0.36)] p-4 shadow-[0_30px_50px_-40px_rgba(72,52,45,0.45)] backdrop-blur-2xl dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)] lg:grid">
           <div className="border-b border-white/25 pb-4 dark:border-white/10">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">Glint</p>
               <ThemeToggle onToggle={toggleTheme} theme={theme} />
             </div>
             <input
-              className="mt-3 w-full rounded-xl border border-white/40 bg-white/55 px-3 py-2 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-500/80 focus:border-sky-400/70 focus:ring-2 focus:ring-sky-300/40 dark:border-white/20 dark:bg-slate-900/45 dark:text-slate-100 dark:placeholder:text-slate-400/80 dark:focus:ring-sky-700/40"
+              className="mt-3 w-full rounded-xl border border-[rgba(233,214,202,0.45)] bg-[rgba(247,238,232,0.46)] px-3 py-2 text-sm text-[rgba(71,54,48,0.88)] outline-none transition-all duration-200 placeholder:text-[rgba(109,88,80,0.65)] focus:border-[rgba(218,183,164,0.72)] focus:ring-2 focus:ring-[rgba(218,183,164,0.28)] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(36,42,50,0.62)] dark:text-[rgba(233,239,246,0.9)] dark:placeholder:text-[rgba(173,185,199,0.62)] dark:focus:ring-[rgba(124,152,181,0.32)]"
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Search components..."
               value={searchTerm}
             />
           </div>
 
-          <nav className="mt-3 grid gap-1">
-            {filteredBlocks.map((block) => (
-              <a
-                className={`rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
-                  resolvedActiveSidebarId === block.id
-                    ? 'border-sky-400/50 bg-sky-100/70 text-slate-900 dark:border-sky-500/45 dark:bg-sky-900/35 dark:text-slate-100'
-                    : 'border-transparent text-slate-600 hover:border-white/35 hover:bg-white/50 hover:text-slate-900 dark:text-slate-300 dark:hover:border-white/15 dark:hover:bg-slate-800/45 dark:hover:text-slate-100'
-                }`}
-                href={`#block-${block.id}`}
-                key={`nav-${block.id}`}
-                onClick={() => setActiveSidebarId(block.id)}
-              >
-                {block.title}
-              </a>
-            ))}
-          </nav>
+          <div className="overflow-y-auto pt-3">
+            <nav className="grid gap-1">
+              {filteredBlocks.map((block) => (
+                <a
+                  className={`rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
+                    resolvedActiveSidebarId === block.id
+                      ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                      : 'border-transparent text-[rgba(96,75,68,0.76)] hover:border-[rgba(233,214,202,0.38)] hover:bg-[rgba(245,234,226,0.38)] hover:text-[rgba(73,55,49,0.9)] dark:text-[rgba(197,208,220,0.74)] dark:hover:border-[rgba(173,184,197,0.24)] dark:hover:bg-[rgba(42,49,58,0.66)] dark:hover:text-[rgba(233,238,244,0.9)]'
+                  }`}
+                  href={`#block-${block.id}`}
+                  key={`nav-${block.id}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    scrollToBlock(block.id)
+                  }}
+                >
+                  {block.title}
+                </a>
+              ))}
+            </nav>
+          </div>
         </aside>
 
-        <div className="mx-auto max-w-3xl lg:ml-80 lg:mr-0">
-          <section className="grid gap-4">
+        <div className="no-scrollbar mx-auto h-full max-w-5xl snap-y snap-mandatory overflow-y-auto scroll-smooth lg:ml-80 lg:mr-0" ref={scrollContainerRef}>
+          <section className="grid gap-0">
             {filteredBlocks.map((block) => (
-              <section id={`block-${block.id}`} key={block.id}>
-                <BlockCard block={block} onOpen={openBlock} />
+              <section className="flex min-h-[calc(100vh-5rem)] snap-start items-center scroll-mt-6 py-4" id={`block-${block.id}`} key={block.id}>
+                <BlockCard block={block} className="mx-auto w-full max-w-[58rem]" onOpen={openBlock} />
               </section>
             ))}
           </section>
 
           {filteredBlocks.length === 0 && (
-            <div className="mt-5 rounded-3xl border border-white/35 bg-white/35 p-6 text-sm text-slate-600 backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/35 dark:text-slate-300">
+            <div className="mt-5 rounded-3xl border border-[rgba(238,223,211,0.46)] bg-[rgba(223,205,193,0.36)] p-6 text-sm text-[rgba(96,75,68,0.76)] backdrop-blur-xl dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)] dark:text-[rgba(197,208,220,0.74)]">
               No blocks matched your search.
             </div>
           )}

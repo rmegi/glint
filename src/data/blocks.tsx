@@ -4,16 +4,23 @@ import {
   AnalyticsOverviewPreview,
   AlertDialogPreview,
   ArAssistantDashboardPreview,
+  FilterChipsPreview,
   AvatarStackPreview,
+  TimelinePreview,
   BreadcrumbPreview,
+  DeviceCardPreview,
   CalendarStripPreview,
   CollapsiblePreview,
   CommandPalettePreview,
+  WeatherWidgetPreview,
   DashboardSidebarPreview,
   DataTablePreview,
   DatePickerPreview,
   DropdownMenuPreview,
+  QuickSettingsPanelPreview,
   GlassClockPreview,
+  MetricRingPreview,
+  CommandActionSheetPreview,
   MusicLauncherPreview,
   NewsletterSignupPreview,
   NotificationSettingsPreview,
@@ -21,11 +28,14 @@ import {
   PricingPickerPreview,
   ProductConfiguratorPreview,
   QuickActionsPreview,
+  FileCardPreview,
+  ProfileCardPreview,
   SignInCardPreview,
   SkeletonPreview,
   SplitLoginPreview,
   TabsPreview,
   TaskPanelPreview,
+  StatCardPreview,
 } from '../components/blocks/previews'
 
 export type UiBlockCategory = 'Application' | 'Commerce' | 'Forms' | 'Marketing'
@@ -42,7 +52,7 @@ export type UiBlock = {
 
 const snippet = (name: string, body: string) => `const ${name} = () => {
   return (
-    <div className="rounded-2xl border border-white/35 bg-white/45 p-4 backdrop-blur-xl dark:border-white/15 dark:bg-slate-900/45">
+    <div className="rounded-2xl border border-[rgba(238,223,211,0.45)] bg-[rgba(223,205,193,0.38)] p-4 shadow-[0_20px_36px_-30px_rgba(70,53,45,0.35)] backdrop-blur-[18px] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)]">
 ${body}
     </div>
   )
@@ -58,7 +68,7 @@ export const uiBlocks: UiBlock[] = [
     Preview: NewsletterSignupPreview,
     code: snippet(
       'NewsletterSignup',
-      '      <form className="grid gap-3">\n        <input className="rounded-xl border border-white/40 bg-white/55 px-3 py-2" />\n        <button className="rounded-xl bg-sky-500 px-4 py-2 text-white">Subscribe</button>\n      </form>',
+      '      <form className="grid gap-3">\n        <input className="rounded-xl border border-white/40 bg-white/55 px-3 py-2" />\n        <button className="rounded-xl bg-amber-500 px-4 py-2 text-white">Subscribe</button>\n      </form>',
     ),
   },
   {
@@ -130,7 +140,7 @@ export const uiBlocks: UiBlock[] = [
     Preview: AnalyticsOverviewPreview,
     code: snippet(
       'AnalyticsOverview',
-      '      <div className="grid grid-cols-4 items-end gap-2">\n        <div className="h-16 rounded-md border border-sky-400/45 bg-gradient-to-b from-sky-300 to-sky-600" />\n      </div>',
+      '      <div className="grid grid-cols-4 items-end gap-2">\n        <div className="h-16 rounded-md border border-amber-300/45 bg-gradient-to-b from-amber-300 to-amber-600" />\n      </div>',
     ),
   },
   {
@@ -262,7 +272,7 @@ export const uiBlocks: UiBlock[] = [
     Preview: BreadcrumbPreview,
     code: snippet(
       'Breadcrumb',
-      '      <nav className="flex flex-wrap items-center gap-1">\n        <button className="rounded-lg border border-sky-400/50 bg-sky-100/70 px-2 py-1 text-xs">Dashboard</button>\n      </nav>',
+      '      <nav className="flex flex-wrap items-center gap-1">\n        <button className="rounded-lg border border-amber-300/50 bg-amber-100/70 px-2 py-1 text-xs">Dashboard</button>\n      </nav>',
     ),
   },
   {
@@ -359,6 +369,126 @@ export const uiBlocks: UiBlock[] = [
     code: snippet(
       'MusicLauncher',
       '      <article className="rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 backdrop-blur-[20px]">\n        <header className="grid grid-cols-[3.4rem_1fr_auto] items-start gap-3">\n          <div className="h-14 w-14 rounded-2xl border border-[rgba(232,212,200,0.42)] bg-[linear-gradient(145deg,rgba(201,173,158,0.72),rgba(152,123,110,0.72))]" />\n          <div>\n            <p className="text-sm font-semibold text-[rgba(63,49,45,0.92)]">Dust in the Dawn</p>\n            <p className="text-xs text-[rgba(97,77,71,0.75)]">M.W. Ensemble</p>\n          </div>\n          <button className="h-7 w-7 rounded-full border border-[rgba(233,214,202,0.45)] bg-[rgba(248,239,233,0.42)] text-[11px] text-[rgba(90,70,64,0.78)]">◌</button>\n        </header>\n        <footer className="mt-4 grid grid-cols-[auto_1fr_auto] items-center gap-2">\n          <button className="rounded-full border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-1.5 text-[12px]">‹‹</button>\n          <button className="rounded-full border border-[rgba(233,214,202,0.42)] bg-[rgba(248,239,233,0.44)] px-4 py-1.5 text-[12px] font-medium">Play</button>\n          <button className="rounded-full border border-[rgba(233,214,202,0.38)] bg-[rgba(248,239,233,0.34)] px-3 py-1.5 text-[12px]">››</button>\n        </footer>\n      </article>',
+    ),
+  },
+  {
+    id: 'command-action-sheet',
+    title: 'Command Action Sheet',
+    description: 'Searchable action launcher with grouped commands and keyboard hints.',
+    category: 'Application',
+    tags: ['command', 'search', 'actions'],
+    Preview: CommandActionSheetPreview,
+    code: snippet(
+      'CommandActionSheet',
+      '      <div className="grid gap-2">\n        <input className="rounded-xl border border-white/40 bg-white/55 px-3 py-2" placeholder="Search command..." />\n        <button className="grid grid-cols-[auto_1fr_auto] items-center rounded-2xl border border-white/35 bg-white/50 px-3 py-2 text-left">\n          <span className="rounded-lg border border-white/40 bg-white/60 px-1.5 py-0.5 text-[10px] uppercase">Actions</span>\n          <span>Deploy latest branch</span>\n          <span className="text-[11px]">⌘D</span>\n        </button>\n      </div>',
+    ),
+  },
+  {
+    id: 'filter-chips',
+    title: 'Filter Chips',
+    description: 'Glass tag filter row with multiselect behavior and clear action.',
+    category: 'Application',
+    tags: ['chips', 'filters', 'tags'],
+    Preview: FilterChipsPreview,
+    code: snippet(
+      'FilterChips',
+      '      <div className="flex flex-wrap gap-2">\n        <button className="rounded-xl border border-amber-300/50 bg-amber-100/70 px-3 py-1.5 text-xs font-semibold">Glass</button>\n        <button className="rounded-xl border border-white/35 bg-white/50 px-3 py-1.5 text-xs font-semibold">Widget</button>\n      </div>',
+    ),
+  },
+  {
+    id: 'stat-card',
+    title: 'Stat Card',
+    description: 'Compact metric card with calm spark bars and period switch.',
+    category: 'Application',
+    tags: ['stats', 'chart', 'metrics'],
+    Preview: StatCardPreview,
+    code: snippet(
+      'StatCard',
+      '      <article className="rounded-2xl border border-white/35 bg-white/45 p-3 backdrop-blur-xl">\n        <p className="text-xs text-slate-500">Revenue total</p>\n        <p className="mt-1 text-3xl font-semibold">$258K</p>\n        <div className="mt-3 grid grid-cols-5 items-end gap-1.5">\n          <div className="h-14 rounded-md border border-amber-300/45 bg-gradient-to-b from-amber-300 to-amber-600" />\n        </div>\n      </article>',
+    ),
+  },
+  {
+    id: 'weather-widget',
+    title: 'Weather Widget',
+    description: 'Muted weather card with city switch and compact forecast cells.',
+    category: 'Application',
+    tags: ['weather', 'widget', 'forecast'],
+    Preview: WeatherWidgetPreview,
+    code: snippet(
+      'WeatherWidget',
+      '      <article className="rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 backdrop-blur-[20px]">\n        <p className="text-xs text-[rgba(99,76,70,0.72)]">Winterfell</p>\n        <p className="mt-1 text-4xl font-medium text-[rgba(73,55,49,0.9)]">47°</p>\n        <div className="mt-4 grid grid-cols-3 gap-2">\n          <div className="rounded-2xl border border-white/35 bg-white/45 p-2">+1d 44°</div>\n        </div>\n      </article>',
+    ),
+  },
+  {
+    id: 'profile-card',
+    title: 'Profile Card',
+    description: 'Profile summary card with status chips and compact action row.',
+    category: 'Application',
+    tags: ['profile', 'actions', 'status'],
+    Preview: ProfileCardPreview,
+    code: snippet(
+      'ProfileCard',
+      '      <article className="rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 backdrop-blur-[20px]">\n        <div className="flex items-center gap-3">\n          <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/40 bg-white/60 text-sm font-semibold">SS</span>\n          <div>\n            <p className="text-sm font-semibold">Sansa Stark</p>\n            <p className="text-xs text-slate-500">Head of Product</p>\n          </div>\n        </div>\n      </article>',
+    ),
+  },
+  {
+    id: 'timeline',
+    title: 'Timeline',
+    description: 'Vertical activity timeline with soft connector and active event.',
+    category: 'Application',
+    tags: ['timeline', 'activity', 'history'],
+    Preview: TimelinePreview,
+    code: snippet(
+      'Timeline',
+      '      <div className="relative grid gap-2 pl-4">\n        <span className="absolute bottom-3 left-[0.42rem] top-3 w-px bg-amber-300/40" />\n        <button className="relative rounded-2xl border border-white/35 bg-white/50 px-3 py-2 text-left">\n          <span className="absolute -left-[1.08rem] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full border border-amber-300/70 bg-amber-200/90" />\n          <p className="text-sm font-semibold">Design sync</p>\n        </button>\n      </div>',
+    ),
+  },
+  {
+    id: 'device-card',
+    title: 'Device Card',
+    description: 'Connected device rows with battery info and tactile toggles.',
+    category: 'Application',
+    tags: ['device', 'toggle', 'battery'],
+    Preview: DeviceCardPreview,
+    code: snippet(
+      'DeviceCard',
+      '      <article className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-2xl border border-white/35 bg-white/45 p-3">\n        <div>\n          <p className="text-sm font-semibold">John Snow iPhone</p>\n          <p className="text-xs text-slate-500">Battery 82%</p>\n        </div>\n        <button className="h-6 w-11 rounded-full border border-amber-300/50 bg-amber-200/60 p-0.5">\n          <span className="block h-4 w-4 translate-x-5 rounded-full bg-white" />\n        </button>\n      </article>',
+    ),
+  },
+  {
+    id: 'file-card',
+    title: 'File Card',
+    description: 'File list card with selected state and compact actions.',
+    category: 'Application',
+    tags: ['file', 'list', 'attachments'],
+    Preview: FileCardPreview,
+    code: snippet(
+      'FileCard',
+      '      <div className="grid gap-2">\n        <button className="grid grid-cols-[1fr_auto] items-center rounded-2xl border border-amber-300/50 bg-amber-100/70 px-3 py-2 text-left">\n          <div>\n            <p className="text-sm font-semibold">JohnSnow-Pitch.pdf</p>\n            <p className="text-xs text-slate-500">2.4 MB</p>\n          </div>\n          <span className="text-[11px]">⋯</span>\n        </button>\n      </div>',
+    ),
+  },
+  {
+    id: 'metric-ring',
+    title: 'Metric Ring',
+    description: 'Circular progress ring with soft center label and goal switch.',
+    category: 'Application',
+    tags: ['ring', 'progress', 'metrics'],
+    Preview: MetricRingPreview,
+    code: snippet(
+      'MetricRing',
+      '      <article className="grid place-items-center gap-4 rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 backdrop-blur-[20px]">\n        <div className="grid h-36 w-36 place-items-center rounded-full border border-white/40 bg-[conic-gradient(rgba(171,130,113,0.72)_0deg,rgba(171,130,113,0.72)_260deg,rgba(247,238,232,0.35)_260deg,rgba(247,238,232,0.35)_360deg)] p-3">\n          <div className="grid h-full w-full place-items-center rounded-full bg-white/60">\n            <p className="text-2xl font-semibold">72%</p>\n          </div>\n        </div>\n      </article>',
+    ),
+  },
+  {
+    id: 'quick-settings-panel',
+    title: 'Quick Settings Panel',
+    description: 'Quick settings panel with tile toggles and brightness slider.',
+    category: 'Application',
+    tags: ['settings', 'tiles', 'controls'],
+    Preview: QuickSettingsPanelPreview,
+    code: snippet(
+      'QuickSettingsPanel',
+      '      <article className="rounded-[1.75rem] border border-[rgba(238,223,211,0.45)] bg-[rgba(173,149,132,0.28)] p-4 backdrop-blur-[20px]">\n        <div className="grid grid-cols-2 gap-2">\n          <button className="rounded-2xl border border-amber-300/50 bg-amber-100/70 px-3 py-3 text-left text-sm font-semibold">Wi-Fi</button>\n          <button className="rounded-2xl border border-white/35 bg-white/50 px-3 py-3 text-left text-sm font-semibold">Focus</button>\n        </div>\n      </article>',
     ),
   },
 ]
