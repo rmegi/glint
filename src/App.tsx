@@ -91,14 +91,15 @@ const App = () => {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(60rem_35rem_at_-10%_-20%,rgba(229,206,188,0.45),transparent_72%),radial-gradient(45rem_30rem_at_110%_5%,rgba(213,173,165,0.32),transparent_68%),linear-gradient(180deg,#f3ece6_0%,#e8ddd3_100%)] text-slate-900 dark:bg-[radial-gradient(60rem_35rem_at_-10%_-20%,rgba(92,118,145,0.28),transparent_72%),radial-gradient(45rem_30rem_at_110%_5%,rgba(66,84,104,0.24),transparent_68%),linear-gradient(180deg,#0f141a_0%,#171e27_100%)] dark:text-slate-100">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(55rem_30rem_at_12%_-10%,rgba(255,248,242,0.46),transparent_74%),radial-gradient(40rem_26rem_at_88%_8%,rgba(214,182,164,0.26),transparent_72%)] dark:bg-[radial-gradient(55rem_30rem_at_12%_-10%,rgba(245,249,255,0.3),transparent_74%),radial-gradient(40rem_26rem_at_88%_8%,rgba(122,152,183,0.2),transparent_72%)]" />
+    <div className="relative min-h-screen overflow-x-hidden text-slate-900 dark:text-slate-100">
+      <div className="fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat bg-[url('/bg-light.jpg')] dark:bg-[url('/bg-dark.jpg')]" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-[rgba(243,236,230,0.2)] dark:bg-[rgba(15,20,26,0.5)]" />
 
       <main className="relative mx-auto h-screen max-w-[1400px] overflow-hidden px-4 py-6 sm:px-8 sm:py-8">
         <aside className="fixed left-0 top-0 z-40 hidden h-screen w-72 grid-rows-[auto_1fr] overflow-hidden border-r border-[rgba(238,223,211,0.46)] bg-[rgba(223,205,193,0.36)] p-4 shadow-[0_30px_50px_-40px_rgba(72,52,45,0.45)] backdrop-blur-2xl dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)] lg:grid">
           <div className="border-b border-white/25 pb-4 dark:border-white/10">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">Glint</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-800 dark:text-slate-400">Glint</p>
               <ThemeToggle onToggle={toggleTheme} theme={theme} />
             </div>
             <input
@@ -115,8 +116,8 @@ const App = () => {
                 <a
                   className={`rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
                     resolvedActiveSidebarId === block.id
-                      ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(73,55,49,0.9)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
-                      : 'border-transparent text-[rgba(96,75,68,0.76)] hover:border-[rgba(233,214,202,0.38)] hover:bg-[rgba(245,234,226,0.38)] hover:text-[rgba(73,55,49,0.9)] dark:text-[rgba(197,208,220,0.74)] dark:hover:border-[rgba(173,184,197,0.24)] dark:hover:bg-[rgba(42,49,58,0.66)] dark:hover:text-[rgba(233,238,244,0.9)]'
+                      ? 'border-[rgba(233,214,202,0.6)] bg-[rgba(245,234,226,0.58)] text-[rgba(30,20,15,0.95)] dark:border-[rgba(186,197,211,0.34)] dark:bg-[rgba(48,55,65,0.72)] dark:text-[rgba(233,238,244,0.9)]'
+                      : 'border-transparent text-[rgba(35,25,20,0.85)] hover:border-[rgba(233,214,202,0.38)] hover:bg-[rgba(245,234,226,0.38)] hover:text-[rgba(30,20,15,0.95)] dark:text-[rgba(197,208,220,0.74)] dark:hover:border-[rgba(173,184,197,0.24)] dark:hover:bg-[rgba(42,49,58,0.66)] dark:hover:text-[rgba(233,238,244,0.9)]'
                   }`}
                   href={`#block-${block.id}`}
                   key={`nav-${block.id}`}
