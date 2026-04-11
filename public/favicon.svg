@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="glint-bg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4B9A8"/>
+      <stop offset="1" stop-color="#8E756A"/>
+    </linearGradient>
+    <radialGradient id="glint-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22 18) rotate(42) scale(28 24)">
+      <stop stop-color="#FFF8F2" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#FFF8F2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#glint-bg)"/>
+  <rect x="8" y="8" width="48" height="48" rx="13" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.34)"/>
+  <rect x="11" y="11" width="42" height="42" rx="11" fill="url(#glint-glow)"/>
+
+  <path d="M42 31V35.5C40.6 41 35.8 45 30 45C23 45 17.5 39.5 17.5 32.5C17.5 25.5 23 20 30 20C35 20 39.4 22.9 41.4 27.2" stroke="rgba(44,32,28,0.8)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29.5 31H44.5" stroke="rgba(44,32,28,0.8)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <path d="M49.5 13.5L50.8 17.2L54.5 18.5L50.8 19.8L49.5 23.5L48.2 19.8L44.5 18.5L48.2 17.2L49.5 13.5Z" fill="rgba(255,248,240,0.9)"/>
+</svg>
