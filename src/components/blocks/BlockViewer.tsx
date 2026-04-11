@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { UiBlock } from '../../data/blocks'
 import { Button } from '../ui/Button'
 
@@ -60,8 +61,8 @@ export const BlockViewer = ({ block, isCodeVisible, onClose, onFlip }: BlockView
     return null
   }
 
-  return (
-    <div className="fixed inset-0 z-[90] grid place-items-center bg-[rgba(38,28,25,0.45)] p-4 backdrop-blur-md" onClick={onClose} role="presentation">
+  return createPortal(
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[rgba(38,28,25,0.45)] p-4 backdrop-blur-md" onClick={onClose} role="presentation">
       <div
         className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-[rgba(238,223,211,0.46)] bg-[rgba(223,205,193,0.36)] p-4 shadow-[0_36px_60px_-38px_rgba(58,43,37,0.58)] backdrop-blur-2xl dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)]"
         onClick={(event) => event.stopPropagation()}
@@ -77,11 +78,6 @@ export const BlockViewer = ({ block, isCodeVisible, onClose, onFlip }: BlockView
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{block.description}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {isCodeVisible && (
-              <Button onClick={onCopyCode} variant="secondary">
-                {copiedBlockId === block.id ? 'Copied' : 'Copy code'}
-              </Button>
-            )}
             <Button onClick={onFlip} variant="secondary">
               {isCodeVisible ? 'Show preview' : 'Flip to code'}
             </Button>
@@ -93,14 +89,24 @@ export const BlockViewer = ({ block, isCodeVisible, onClose, onFlip }: BlockView
 
         <section className="relative mt-4 max-h-[70vh] overflow-auto rounded-2xl border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.34)] p-4 dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]">
           {isCodeVisible ? (
-            <pre className="overflow-auto">
-              <code className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-slate-800 dark:text-slate-100">{block.code}</code>
-            </pre>
+            <div className="relative">
+              <button
+                className="absolute right-0 top-0 rounded-lg border border-[rgba(233,214,202,0.5)] bg-[rgba(247,238,232,0.7)] px-2.5 py-1 text-xs font-medium text-[rgba(73,55,49,0.85)] transition-all hover:bg-[rgba(247,238,232,0.9)] dark:border-[rgba(176,187,201,0.3)] dark:bg-[rgba(37,43,51,0.7)] dark:text-[rgba(202,214,226,0.85)] dark:hover:bg-[rgba(37,43,51,0.9)]"
+                onClick={onCopyCode}
+                type="button"
+              >
+                {copiedBlockId === block.id ? 'Copied!' : 'Copy'}
+              </button>
+              <pre className="overflow-auto">
+                <code className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-slate-800 dark:text-slate-100">{block.code}</code>
+              </pre>
+            </div>
           ) : (
             <block.Preview />
           )}
         </section>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

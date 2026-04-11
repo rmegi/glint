@@ -9,7 +9,7 @@ type BlockCardProps = {
 
 export const BlockCard = ({ block, className = '', onOpen }: BlockCardProps) => (
   <article
-    className={`relative overflow-hidden rounded-3xl border border-[rgba(238,223,211,0.46)] bg-[rgba(223,205,193,0.36)] p-6 shadow-[0_24px_45px_-34px_rgba(72,52,45,0.44)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_30px_52px_-30px_rgba(113,82,70,0.38)] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)] dark:shadow-[0_30px_50px_-36px_rgba(26,18,16,0.72)] sm:p-8 ${className}`.trim()}
+    className={`relative overflow-hidden rounded-3xl border border-[rgba(215,195,178,0.6)] bg-[rgba(223,205,193,0.55)] p-6 shadow-[0_24px_45px_-34px_rgba(72,52,45,0.44)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_30px_52px_-30px_rgba(113,82,70,0.38)] dark:border-[rgba(178,190,204,0.28)] dark:bg-[rgba(31,36,43,0.62)] dark:shadow-[0_30px_50px_-36px_rgba(26,18,16,0.72)] sm:p-8 ${className}`.trim()}
   >
     <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-transparent dark:from-white/10" />
     <div className="relative">
@@ -31,7 +31,7 @@ export const BlockCard = ({ block, className = '', onOpen }: BlockCardProps) => 
 
       <div className="mt-4 grid gap-2">
         <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">Preview</p>
-        <div className="max-h-[21rem] overflow-hidden rounded-2xl border border-[rgba(233,214,202,0.38)] bg-[rgba(245,234,226,0.34)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]">
+        <div className="max-h-[21rem] overflow-hidden rounded-2xl border border-[rgba(233,214,202,0.38)] bg-[rgba(235,218,205,0.5)] dark:border-[rgba(173,184,197,0.24)] dark:bg-[rgba(34,39,47,0.58)]">
           <div className="pointer-events-none w-[112%] origin-top-left scale-[0.9] p-4">
             <block.Preview />
           </div>

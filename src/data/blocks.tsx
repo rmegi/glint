@@ -3,8 +3,10 @@ import {
   AccordionPreview,
   AnalyticsOverviewPreview,
   AlertDialogPreview,
-  ArAssistantDashboardPreview,
   FilterChipsPreview,
+  GlassClockPreview,
+  ArAssistantDashboardPreview,
+  MusicLauncherPreview,
   AvatarStackPreview,
   TimelinePreview,
   BreadcrumbPreview,
@@ -18,10 +20,8 @@ import {
   DatePickerPreview,
   DropdownMenuPreview,
   QuickSettingsPanelPreview,
-  GlassClockPreview,
   MetricRingPreview,
   CommandActionSheetPreview,
-  MusicLauncherPreview,
   NewsletterSignupPreview,
   NotificationSettingsPreview,
   PaginationPreview,
@@ -62,7 +62,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'newsletter-signup',
     title: 'Newsletter Signup',
-    description: 'Email capture block with inline success state.',
+    description: 'Email input with subscribe button and success state.',
     category: 'Marketing',
     tags: ['email', 'cta', 'form'],
     Preview: NewsletterSignupPreview,
@@ -74,7 +74,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'pricing-picker',
     title: 'Pricing Picker',
-    description: 'Billing cycle + plan selector with dynamic pricing.',
+    description: 'Plan selector with billing cycle toggle and pricing.',
     category: 'Commerce',
     tags: ['pricing', 'plans', 'billing'],
     Preview: PricingPickerPreview,
@@ -86,7 +86,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'task-panel',
     title: 'Task Panel',
-    description: 'Checklist block with progress count.',
+    description: 'Task checklist with progress tracking.',
     category: 'Application',
     tags: ['tasks', 'todo', 'productivity'],
     Preview: TaskPanelPreview,
@@ -98,7 +98,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'sign-in-card',
     title: 'Sign In Card',
-    description: 'Authentication card with password visibility toggle.',
+    description: 'Login form with email, password, and visibility toggle.',
     category: 'Forms',
     tags: ['auth', 'login', 'security'],
     Preview: SignInCardPreview,
@@ -110,7 +110,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'notification-settings',
     title: 'Notification Settings',
-    description: 'Toggle list for account communication preferences.',
+    description: 'Settings toggles for managing notification preferences.',
     category: 'Application',
     tags: ['settings', 'toggles', 'preferences'],
     Preview: NotificationSettingsPreview,
@@ -122,7 +122,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'product-configurator',
     title: 'Product Configurator',
-    description: 'Finish and storage chip selectors.',
+    description: 'Chip selectors for product finish and storage options.',
     category: 'Commerce',
     tags: ['product', 'selector', 'chips'],
     Preview: ProductConfiguratorPreview,
@@ -134,7 +134,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'analytics-overview',
     title: 'Analytics Overview',
-    description: 'Compact trend bars with period switcher.',
+    description: 'Bar chart with trend data and period switcher.',
     category: 'Application',
     tags: ['analytics', 'charts', 'metrics'],
     Preview: AnalyticsOverviewPreview,
@@ -146,7 +146,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'calendar-strip',
     title: 'Calendar Strip',
-    description: 'Interactive weekly selector for scheduling UI.',
+    description: 'Horizontal week view with selectable days.',
     category: 'Application',
     tags: ['calendar', 'schedule', 'date'],
     Preview: CalendarStripPreview,
@@ -158,7 +158,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'quick-actions',
     title: 'Quick Actions',
-    description: 'Utility action tray for dashboard controls.',
+    description: 'Grid of action buttons for common operations.',
     category: 'Application',
     tags: ['actions', 'toolbar', 'dashboard'],
     Preview: QuickActionsPreview,
@@ -170,7 +170,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'dashboard-sidebar',
     title: 'Dashboard Sidebar',
-    description: 'Collapsible sidebar layout with active section state.',
+    description: 'Sidebar navigation with active section and content area.',
     category: 'Application',
     tags: ['dashboard', 'sidebar', 'layout'],
     Preview: DashboardSidebarPreview,
@@ -182,7 +182,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'command-palette',
     title: 'Command Palette',
-    description: 'Searchable command list inspired by quick action dialogs.',
+    description: 'Searchable command list with keyboard navigation.',
     category: 'Application',
     tags: ['command', 'search', 'dialog'],
     Preview: CommandPalettePreview,
@@ -194,7 +194,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'data-table',
     title: 'Data Table',
-    description: 'Compact table with client-side sorting controls.',
+    description: 'Data table with sortable columns.',
     category: 'Application',
     tags: ['table', 'data', 'sorting'],
     Preview: DataTablePreview,
@@ -206,7 +206,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'split-login',
     title: 'Split Login',
-    description: 'Two-column authentication layout with remember toggle.',
+    description: 'Two-column login layout with brand panel and form.',
     category: 'Forms',
     tags: ['auth', 'layout', 'login'],
     Preview: SplitLoginPreview,
@@ -218,7 +218,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'accordion',
     title: 'Accordion',
-    description: 'Expandable FAQ sections for compact information density.',
+    description: 'Expandable sections for FAQ or grouped content.',
     category: 'Application',
     tags: ['accordion', 'faq', 'collapsible'],
     Preview: AccordionPreview,
@@ -230,7 +230,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'tabs',
     title: 'Tabs',
-    description: 'Segmented tabs pattern for switching related content.',
+    description: 'Tab switcher with content panels.',
     category: 'Application',
     tags: ['tabs', 'switcher', 'panels'],
     Preview: TabsPreview,
@@ -242,7 +242,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'alert-dialog',
     title: 'Alert Dialog',
-    description: 'Confirmation flow for destructive actions.',
+    description: 'Confirmation dialog with cancel and confirm buttons.',
     category: 'Forms',
     tags: ['dialog', 'confirm', 'destructive'],
     Preview: AlertDialogPreview,
@@ -254,7 +254,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'dropdown-menu',
     title: 'Dropdown Menu',
-    description: 'Compact action list triggered from a single control.',
+    description: 'Context menu with action items.',
     category: 'Application',
     tags: ['menu', 'actions', 'context'],
     Preview: DropdownMenuPreview,
@@ -266,7 +266,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'breadcrumb',
     title: 'Breadcrumb',
-    description: 'Path navigation for nested page structures.',
+    description: 'Breadcrumb navigation showing the current path.',
     category: 'Application',
     tags: ['navigation', 'breadcrumbs', 'path'],
     Preview: BreadcrumbPreview,
@@ -278,7 +278,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'pagination',
     title: 'Pagination',
-    description: 'Page navigation controls for data-heavy views.',
+    description: 'Page navigation with previous, next, and page numbers.',
     category: 'Application',
     tags: ['pagination', 'table', 'navigation'],
     Preview: PaginationPreview,
@@ -290,7 +290,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'collapsible',
     title: 'Collapsible',
-    description: 'Hide and reveal supporting content inline.',
+    description: 'Toggle to show or hide a content section.',
     category: 'Application',
     tags: ['collapsible', 'details', 'notes'],
     Preview: CollapsiblePreview,
@@ -302,7 +302,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'avatar-stack',
     title: 'Avatar Stack',
-    description: 'Team member selector using stacked identity chips.',
+    description: 'Stacked avatar list with selectable team members.',
     category: 'Application',
     tags: ['avatar', 'team', 'people'],
     Preview: AvatarStackPreview,
@@ -314,7 +314,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'date-picker',
     title: 'Date Picker',
-    description: 'Interactive date selection grid.',
+    description: 'Calendar grid for selecting a date.',
     category: 'Forms',
     tags: ['date', 'calendar', 'picker'],
     Preview: DatePickerPreview,
@@ -326,7 +326,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'skeleton',
     title: 'Skeleton',
-    description: 'Loading placeholder state for deferred content.',
+    description: 'Animated loading placeholders for content.',
     category: 'Application',
     tags: ['loading', 'skeleton', 'placeholder'],
     Preview: SkeletonPreview,
@@ -336,21 +336,9 @@ export const uiBlocks: UiBlock[] = [
     ),
   },
   {
-    id: 'ar-assistant-dashboard',
-    title: 'AR Assistant Dashboard',
-    description: 'Glass dashboard inspired by the AR/AI concept shot with timeline and feed.',
-    category: 'Application',
-    tags: ['dashboard', 'glass', 'timeline'],
-    Preview: ArAssistantDashboardPreview,
-    code: snippet(
-      'ArAssistantDashboard',
-      '      <div className="grid gap-3 rounded-3xl border border-white/35 bg-white/40 p-3 backdrop-blur-2xl lg:grid-cols-[1.05fr_0.95fr]">\n        <div className="rounded-2xl border border-white/35 bg-white/45 p-3">Timeline + agenda</div>\n      </div>',
-    ),
-  },
-  {
     id: 'glass-clock',
     title: 'Glass Clock',
-    description: 'Warm translucent analog clock card with subtle markers and elegant hands.',
+    description: 'Analog clock display with hour and minute hands.',
     category: 'Application',
     tags: ['clock', 'glass', 'widget'],
     Preview: GlassClockPreview,
@@ -360,9 +348,21 @@ export const uiBlocks: UiBlock[] = [
     ),
   },
   {
+    id: 'ar-assistant-dashboard',
+    title: 'AR Assistant Dashboard',
+    description: 'Dashboard layout with timeline, feed, and agenda sections.',
+    category: 'Application',
+    tags: ['dashboard', 'glass', 'timeline'],
+    Preview: ArAssistantDashboardPreview,
+    code: snippet(
+      'ArAssistantDashboard',
+      '      <div className="grid gap-3 rounded-3xl border border-white/35 bg-white/40 p-3 backdrop-blur-2xl lg:grid-cols-[1.05fr_0.95fr]">\n        <div className="rounded-2xl border border-white/35 bg-white/45 p-3">Timeline + agenda</div>\n      </div>',
+    ),
+  },
+  {
     id: 'music-launcher',
     title: 'Music Launcher',
-    description: 'Compact warm glass music widget with embedded controls and soft progress.',
+    description: 'Music player widget with track info, playback controls, and progress.',
     category: 'Application',
     tags: ['music', 'player', 'launcher'],
     Preview: MusicLauncherPreview,
@@ -374,7 +374,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'command-action-sheet',
     title: 'Command Action Sheet',
-    description: 'Searchable action launcher with grouped commands and keyboard hints.',
+    description: 'Action list with search, grouped commands, and keyboard shortcuts.',
     category: 'Application',
     tags: ['command', 'search', 'actions'],
     Preview: CommandActionSheetPreview,
@@ -386,7 +386,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'filter-chips',
     title: 'Filter Chips',
-    description: 'Glass tag filter row with multiselect behavior and clear action.',
+    description: 'Multiselect filter chips with clear all option.',
     category: 'Application',
     tags: ['chips', 'filters', 'tags'],
     Preview: FilterChipsPreview,
@@ -398,7 +398,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'stat-card',
     title: 'Stat Card',
-    description: 'Compact metric card with calm spark bars and period switch.',
+    description: 'Metric card with value, spark chart, and period toggle.',
     category: 'Application',
     tags: ['stats', 'chart', 'metrics'],
     Preview: StatCardPreview,
@@ -410,7 +410,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'weather-widget',
     title: 'Weather Widget',
-    description: 'Muted weather card with city switch and compact forecast cells.',
+    description: 'Weather display with temperature, city selector, and forecast.',
     category: 'Application',
     tags: ['weather', 'widget', 'forecast'],
     Preview: WeatherWidgetPreview,
@@ -422,7 +422,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'profile-card',
     title: 'Profile Card',
-    description: 'Profile summary card with status chips and compact action row.',
+    description: 'User profile card with avatar, role, and action buttons.',
     category: 'Application',
     tags: ['profile', 'actions', 'status'],
     Preview: ProfileCardPreview,
@@ -434,7 +434,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'timeline',
     title: 'Timeline',
-    description: 'Vertical activity timeline with soft connector and active event.',
+    description: 'Vertical timeline showing events with active state.',
     category: 'Application',
     tags: ['timeline', 'activity', 'history'],
     Preview: TimelinePreview,
@@ -446,7 +446,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'device-card',
     title: 'Device Card',
-    description: 'Connected device rows with battery info and tactile toggles.',
+    description: 'Device list with battery status and on/off toggles.',
     category: 'Application',
     tags: ['device', 'toggle', 'battery'],
     Preview: DeviceCardPreview,
@@ -458,7 +458,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'file-card',
     title: 'File Card',
-    description: 'File list card with selected state and compact actions.',
+    description: 'File list with selection state and action menu.',
     category: 'Application',
     tags: ['file', 'list', 'attachments'],
     Preview: FileCardPreview,
@@ -470,7 +470,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'metric-ring',
     title: 'Metric Ring',
-    description: 'Circular progress ring with soft center label and goal switch.',
+    description: 'Circular progress indicator with percentage and goal toggle.',
     category: 'Application',
     tags: ['ring', 'progress', 'metrics'],
     Preview: MetricRingPreview,
@@ -482,7 +482,7 @@ export const uiBlocks: UiBlock[] = [
   {
     id: 'quick-settings-panel',
     title: 'Quick Settings Panel',
-    description: 'Quick settings panel with tile toggles and brightness slider.',
+    description: 'Settings panel with tile toggles and brightness slider.',
     category: 'Application',
     tags: ['settings', 'tiles', 'controls'],
     Preview: QuickSettingsPanelPreview,
