@@ -1,0 +1,14 @@
+{
+  "name": "glint-ui-registry",
+  "version": "1.0.0",
+  "updated": "2026-06",
+  "themes": [
+    "glass-light",
+    "glass-dark",
+    "shifters"
+  ],
+  "files": [
+    "/ai/agent-instructions.md",
+    "/registry/tokens.json"
+  ]
+}

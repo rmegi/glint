@@ -1,42 +1,62 @@
 import { useEffect, useState } from 'react'
 
-export type Theme = 'light' | 'dark'
+export type Theme = 'glass-light' | 'glass-dark' | 'shifters'
 
 const themeStorageKey = 'stillframe-ui-theme'
 
 const getSystemTheme = (): Theme => {
   if (typeof window === 'undefined') {
-    return 'light'
+    return 'glass-light'
   }
 
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'glass-dark' : 'glass-light'
 }
 
 const getInitialTheme = (): Theme => {
   if (typeof window === 'undefined') {
-    return 'light'
+    return 'glass-light'
   }
 
   const storedTheme = window.localStorage.getItem(themeStorageKey)
-  if (storedTheme === 'light' || storedTheme === 'dark') {
+  if (storedTheme === 'glass-light' || storedTheme === 'glass-dark' || storedTheme === 'shifters') {
     return storedTheme
+  }
+
+  if (storedTheme === 'industrial') {
+    return 'shifters'
+  }
+
+  if (storedTheme === 'light') {
+    return 'glass-light'
+  }
+
+  if (storedTheme === 'dark') {
+    return 'glass-dark'
   }
 
   return getSystemTheme()
 }
+
+export const themeOptions: Array<{ value: Theme; label: string }> = [
+  { value: 'glass-light', label: 'Glass Light' },
+  { value: 'glass-dark', label: 'Glass Dark' },
+  { value: 'shifters', label: 'Shifters' },
+]
 
 export const useTheme = () => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
     const rootElement = document.documentElement
-    rootElement.classList.toggle('dark', theme === 'dark')
-    rootElement.style.colorScheme = theme
+    rootElement.dataset.theme = theme
+    rootElement.classList.toggle('dark', theme !== 'glass-light')
+    rootElement.style.colorScheme = theme === 'glass-light' ? 'light' : 'dark'
     window.localStorage.setItem(themeStorageKey, theme)
   }, [theme])
 
   return {
     theme,
-    toggleTheme: () => setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light')),
+    isShifters: theme === 'shifters',
+    setTheme,
   }
 }
